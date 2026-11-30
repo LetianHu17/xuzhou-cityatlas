@@ -1,0 +1,201 @@
+{
+  "city": "徐州",
+  "is_sample": true,
+  "coordinate_system": "GCJ-02",
+  "study_scope": "云龙区与泉山区的 8 条联调样例（每区 2 游玩 + 2 美食），用于横向比较脚本试读。",
+  "collection_date": "2026-10-04/2026-11-29",
+  "records": [
+    {
+      "id": "xz:museum",
+      "name": "徐州博物馆",
+      "resource_type": "play",
+      "original_category": "博物馆",
+      "standard_category": "博物馆与展览",
+      "longitude": 117.186653,
+      "latitude": 34.251058,
+      "district": "云龙区",
+      "source": [
+        {
+          "label": "高德地图 POI",
+          "url": "https://www.amap.com/place/B020400196"
+        },
+        {
+          "label": "高德网页｜徐州景点榜",
+          "url": "https://www.amap.com/ranking/xuzhou/scenic"
+        }
+      ],
+      "checked_at": "2026-11-29",
+      "amap_poi_id": "B020400196",
+      "coordinate_precision": "poi",
+      "coordinate_origin": "amap_gcj02"
+    },
+    {
+      "id": "xz:huilong",
+      "name": "回龙窝",
+      "resource_type": "play",
+      "original_category": "历史街区",
+      "standard_category": "历史文化",
+      "longitude": 117.190103,
+      "latitude": 34.259018,
+      "district": "云龙区",
+      "source": [
+        {
+          "label": "高德地图 POI",
+          "url": "https://www.amap.com/place/B02040TYOK"
+        },
+        {
+          "label": "徐州日报 · 街区介绍",
+          "url": "https://jsnews.jschina.com.cn/xz/a/202311/t20231113_3317155.shtml"
+        }
+      ],
+      "checked_at": "2026-11-29",
+      "amap_poi_id": "B02040TYOK",
+      "coordinate_precision": "poi",
+      "coordinate_origin": "amap_gcj02"
+    },
+    {
+      "id": "xz:diguo",
+      "name": "忠立·百味地锅鸡(回龙窝店)",
+      "resource_type": "food",
+      "original_category": "地锅菜",
+      "standard_category": "正餐门店",
+      "longitude": 117.190322,
+      "latitude": 34.259393,
+      "district": "云龙区",
+      "source": [
+        {
+          "label": "高德网页｜徐州美食榜",
+          "url": "https://www.amap.com/ranking/xuzhou/food"
+        },
+        {
+          "label": "高德地图 POI",
+          "url": "https://www.amap.com/place/B0K2VU9ZE0"
+        }
+      ],
+      "checked_at": "2026-11-29",
+      "amap_poi_id": "B0K2VU9ZE0",
+      "coordinate_precision": "poi",
+      "coordinate_origin": "amap_gcj02"
+    },
+    {
+      "id": "xz:dazhang",
+      "name": "大张烙馍村(绿地店)",
+      "resource_type": "food",
+      "original_category": "徐州菜",
+      "standard_category": "正餐门店",
+      "longitude": 117.251723,
+      "latitude": 34.243041,
+      "district": "云龙区",
+      "source": [
+        {
+          "label": "高德网页｜徐州美食榜",
+          "url": "https://www.amap.com/ranking/xuzhou/food"
+        },
+        {
+          "label": "高德地图 POI",
+          "url": "https://www.amap.com/place/B0FFG7PCOB"
+        }
+      ],
+      "checked_at": "2026-11-29",
+      "amap_poi_id": "B0FFG7PCOB",
+      "coordinate_precision": "poi",
+      "coordinate_origin": "amap_gcj02"
+    },
+    {
+      "id": "xz:lake",
+      "name": "云龙湖",
+      "resource_type": "play",
+      "original_category": "湖景",
+      "standard_category": "自然景观",
+      "longitude": 117.151905,
+      "latitude": 34.237488,
+      "district": "泉山区",
+      "source": [
+        {
+          "label": "高德地图 POI",
+          "url": "https://www.amap.com/place/B0FFF4WG7B"
+        },
+        {
+          "label": "云龙湖景区官网",
+          "url": "https://www.ylhjq.cn/"
+        }
+      ],
+      "checked_at": "2026-11-29",
+      "amap_poi_id": "B0FFF4WG7B",
+      "coordinate_precision": "poi",
+      "coordinate_origin": "amap_gcj02"
+    },
+    {
+      "id": "xz:mountain",
+      "name": "云龙山",
+      "resource_type": "play",
+      "original_category": "山景",
+      "standard_category": "自然景观",
+      "longitude": 117.176845,
+      "latitude": 34.237675,
+      "district": "泉山区",
+      "source": [
+        {
+          "label": "高德地图 POI",
+          "url": "https://www.amap.com/place/B020400B9Y"
+        }
+      ],
+      "checked_at": "2026-10-04",
+      "amap_poi_id": "B020400B9Y",
+      "coordinate_precision": "poi",
+      "coordinate_origin": "amap_gcj02"
+    },
+    {
+      "id": "xz:juanbing",
+      "name": "闫二姐卷饼(徐州总店)",
+      "resource_type": "food",
+      "original_category": "街头小吃",
+      "standard_category": "小吃门店",
+      "longitude": 117.182927,
+      "latitude": 34.266624,
+      "district": "泉山区",
+      "source": [
+        {
+          "label": "高德地图 POI",
+          "url": "https://www.amap.com/place/B0JGL7K6CR"
+        }
+      ],
+      "checked_at": "2026-10-04",
+      "amap_poi_id": "B0JGL7K6CR",
+      "coordinate_precision": "poi",
+      "coordinate_origin": "amap_gcj02"
+    },
+    {
+      "id": "xz:azhe",
+      "name": "云龙湖阿喆米线(总店)",
+      "resource_type": "food",
+      "original_category": "米线",
+      "standard_category": "小吃门店",
+      "longitude": 117.177601,
+      "latitude": 34.245044,
+      "district": "泉山区",
+      "source": [
+        {
+          "label": "高德网页｜徐州美食榜",
+          "url": "https://www.amap.com/ranking/xuzhou/food"
+        },
+        {
+          "label": "高德网页｜泉山区美食榜",
+          "url": "https://www.amap.com/ranking/xuzhou/food/320311"
+        },
+        {
+          "label": "高德网页｜徐州精选美食",
+          "url": "https://www.amap.com/ranking/xuzhou/select-food"
+        },
+        {
+          "label": "高德地图 POI",
+          "url": "https://www.amap.com/place/B0FFHBUD1R"
+        }
+      ],
+      "checked_at": "2026-11-29",
+      "amap_poi_id": "B0FFHBUD1R",
+      "coordinate_precision": "poi",
+      "coordinate_origin": "amap_gcj02"
+    }
+  ]
+}

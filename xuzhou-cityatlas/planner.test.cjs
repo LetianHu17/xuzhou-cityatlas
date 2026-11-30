@@ -1,0 +1,16 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const c={};c.window=c;vm.createContext(c);for(const f of ['data.js','planner.js'])vm.runInContext(fs.readFileSync(__dirname+'/'+f,'utf8'),c);
+const E=c.XuzhouPlanner,P=c.ATLAS.places;let count=0;
+const test=(name,f)=>{f();count++;console.log('PASS '+name);};
+const run=q=>{const cond=E.parse(q,P);return [cond,E.plan(P,cond)];};
+test('culture half-day parses and fits',()=>{const [s,r]=run('半天逛徐州，喜欢两汉文化，打车，少走路');assert.equal(s.mode,'car');assert.equal(s.minutes,240);assert(s.lowWalk);assert(r.stops.length);assert(r.total<=240);assert(r.stops.some(x=>['museum','han','guishan'].includes(x.p.id)));});
+test('known origin and exclusions',()=>{const [s,r]=run('从徐州博物馆出发，4小时，老城美食，步行，不去回龙窝');assert.equal(s.origin,'museum');assert(s.excluded.includes('huilong'));assert(!r.stops.some(x=>x.p.id==='huilong'));assert(r.stops[0].leg.minutes>0);});
+test('unknown origin warns',()=>{const [s]=run('从徐州东站出发，半天看湖');assert.equal(s.origin,'');assert(s.warnings.some(x=>x.startsWith('未识别出发点')));});
+test('short and unknown requests never invent stops',()=>{assert.equal(run('15分钟，两汉文化')[1].stops.length,0);assert.equal(run('天文台潜水')[1].stops.length,0);});
+test('stairs excluded for low walk',()=>{const [s,r]=run('一天云龙山戏马台，不爬山，打车');assert.equal(r.stops.length,0);assert(r.warnings.some(x=>x.includes('未能安排')));});
+test('same coordinate transition is zero walking minutes',()=>{const a=P.find(x=>x.id==='fuguo'),b=P.find(x=>x.id==='juanbing');assert.equal(E.travel(a,b,'walk').minutes,0);});
+test('WGS84 coordinates preserved; GCJ02 converted',()=>{const wgs={lat:34.30856,lng:117.13235,crs:'wgs84'},b=P.find(x=>x.id==='museum'),g=P.find(x=>x.id==='guishan');assert.equal(E.coords(wgs)[0],wgs.lat);assert(Math.abs(E.coords(b)[1]-b.lng)>.001);assert(Math.abs(E.coords(g)[1]-g.lng)>.001);assert.equal(E.distance(b,b),0);});
+test('constraints across 90 plans',()=>{for(const minutes of [30,60,120,240,480])for(const mode of ['walk','car','transit'])for(const interest of ['han','nature','food'])for(const lowWalk of [true,false]){const input={...E.parse('徐州旅行',P),minutes,mode,lowWalk,interests:[interest],excluded:['museum','huilong']};const r=E.plan(P,input);assert(r.total<=minutes);assert.equal(r.total,r.stops.reduce((a,s)=>a+s.stay+s.leg.minutes,0));assert.equal(new Set(r.stops.map(s=>s.p.id)).size,r.stops.length);assert(!r.stops.some(s=>input.excluded.includes(s.p.id)));if(mode==='walk')assert(r.km<=(lowWalk?2.5:8));}});
+test('invalid budgets rejected',()=>{for(const minutes of [NaN,0,-1,800])assert.equal(E.plan(P,{...E.parse('半天',P),minutes}).stops.length,0);});
+test('deterministic replan and all exclusions',()=>{const s=E.parse('一天老城美食，打车',P);assert.equal(JSON.stringify(E.plan(P,s)),JSON.stringify(E.plan(P,s)));assert.equal(E.plan(P,{...s,excluded:P.map(p=>p.id)}).stops.length,0);});
+console.log(`${count} groups passed`);

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a6422c">
+  <title>走遍五洲，难忘徐州 · 城市旅游地图</title>
+  <meta name="description" content="在一张地图上探索徐州的两汉文化、湖山风景、老城街巷和地方美食，支持高德地图底图、游玩/美食视图切换与区县筛选。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23a6422c'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='43' fill='white'%3E徐%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="planner.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./" aria-label="徐州旅游地图首页">
+      <span class="seal">徐<br>州</span>
+      <span><b>走遍五洲，难忘徐州</b><small>XUZHOU · CITY ATLAS</small></span>
+    </a>
+    <div class="top-note">一城汉韵，满巷烟火</div>
+    <button id="about">地图说明</button>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="intro">
+        <span class="eyebrow">彭城漫游指南</span>
+        <h1>有山有湖，<br>也有忘不了的<em>烟火。</em></h1>
+        <p>切换游玩与美食视图，按区县与类别探索徐州。</p>
+      </div>
+
+      <nav class="tabs" aria-label="浏览方式">
+        <button data-tab="places" class="active">探索地点 <span id="total"></span></button>
+        <button data-tab="planner">帮我规划</button>
+        <button data-tab="routes">精选路线</button>
+        <button data-tab="saved">我的足迹</button>
+      </nav>
+
+      <div id="planner" class="planner" hidden></div>
+
+      <div class="controls">
+        <div id="viewSwitch" class="view-switch" role="group" aria-label="游玩与美食视图切换">
+          <button data-view="all" class="active">全部 <span id="countAll"></span></button>
+          <button data-view="play">游玩 <span id="countPlay"></span></button>
+          <button data-view="food">美食 <span id="countFood"></span></button>
+        </div>
+        <div class="search-row">
+          <label class="search">
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="搜索地点、区县、类别或美食" aria-label="搜索地点、路线">
+          </label>
+          <select id="districtFilter" class="district-select" aria-label="按区县筛选">
+            <option value="all">全部区县</option>
+          </select>
+        </div>
+        <div id="filters" class="chips" aria-label="主题与类别筛选"></div>
+        <div id="savedFilters" class="chips" hidden>
+          <button data-mark-filter="want" class="active">想去</button>
+          <button data-mark-filter="visited">去过</button>
+        </div>
+      </div>
+
+      <div class="list-heading">
+        <strong id="listTitle">把徐州装进旅途</strong>
+        <span id="count"></span>
+      </div>
+
+      <div id="list" class="list" aria-live="polite"></div>
+
+      <footer class="side-footer">
+        徐州五区文旅与美食 <span>·</span> <span id="mapProvider">地图加载中…</span>
+      </footer>
+    </aside>
+
+    <main class="map-area" aria-label="徐州旅游地图">
+      <div id="map"></div>
+      <div class="map-top">
+        <div class="map-label"><b>徐州</b><span id="context">城 市 探 索 地 图</span></div>
+        <button id="reset" title="查看全部地点">⌖ <span>全城视野</span></button>
+      </div>
+      <div class="map-side">
+        <button id="zoomIn" aria-label="放大地图">＋</button>
+        <button id="zoomOut" aria-label="缩小地图">−</button>
+      </div>
+      <div class="legend" id="legend">
+        <span><i style="--dot:#a6422c"></i>历史人文</span>
+        <span><i style="--dot:#38796a"></i>湖山风景</span>
+        <span><i style="--dot:#bd7c22"></i>街巷休闲</span>
+        <span><i style="--dot:#c65d2f"></i>徐州美食</span>
+      </div>
+      <div id="mapError" class="map-error" hidden>
+        底图暂时无法加载，地点列表和导航仍可使用。
+        <button id="retryMap">重试底图</button>
+      </div>
+      <div id="routeCaption" class="route-caption" hidden></div>
+      <button id="mobileToggle" class="mobile-toggle">收起列表</button>
+    </main>
+
+    <aside id="detail" class="detail" hidden aria-label="地点详情">
+      <button id="closeDetail" class="close" aria-label="关闭详情">×</button>
+      <div id="detailContent"></div>
+    </aside>
+  </div>
+
+  <dialog id="aboutDialog">
+    <button id="closeAbout" class="close" aria-label="关闭地图说明">×</button>
+    <span class="eyebrow">ABOUT THIS MAP</span>
+    <h2>走遍五洲，难忘徐州。</h2>
+    <p>本图汇集徐州市泉山、云龙、鼓楼、铜山、贾汪五区的文旅景点与地道美食，支持游玩/美食视图切换、区县筛选、精选路线与一键行程规划。</p>
+    <p>点击任意地点可查看周边 1 km 美食或景点，并直接打开高德地图导航。“想去”和“去过”记录保存在当前浏览器中。</p>
+    <div id="photoCredit"></div>
+  </dialog>
+
+  <div id="toast" role="status" hidden></div>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="runtime-config.js"></script>
+  <script src="data.js"></script>
+  <script src="planner.js"></script>
+  <script src="app.js"></script>
+  <script src="planner-ui.js"></script>
+</body>
+</html>

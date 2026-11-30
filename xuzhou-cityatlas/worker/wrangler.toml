@@ -1,0 +1,7 @@
+name = "xuzhou-cityatlas-amap-proxy"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+[vars]
+SITE_ORIGIN = "https://letianhu17.github.io"
