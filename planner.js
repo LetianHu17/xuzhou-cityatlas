@@ -1,9 +1,9 @@
 (function(root){
 'use strict';
 // Retrieval and itinerary estimates run locally; no model or live routing service.
-const themes={han:{label:'两汉文化',words:['汉文化','两汉','汉代','汉墓','兵马俑'],ids:['museum','han','guishan','dishi']},history:{label:'历史人文',words:['历史','人文','博物馆','古迹','文化'],cats:['history']},nature:{label:'湖山风景',words:['风景','自然','看湖','湖边','湖景','山水','日落','散步','拍照'],cats:['nature']},street:{label:'老城街巷',words:['老城','街巷','逛街','街区','咖啡','夜游'],cats:['street']},food:{label:'徐州味道',words:['美食','吃','地锅','烙馍','早餐','小吃','卷饼'],cats:['food']}};
-const aliases={museum:['徐州博物馆','博物馆'],lake:['云龙湖'],mountain:['云龙山'],huilong:['回龙窝'],hubu:['户部山'],xima:['戏马台'],han:['汉文化景区','狮子山','兵马俑'],guishan:['龟山汉墓','龟山'],baolian:['宝莲寺'],huanglou:['黄楼'],huaita:['淮海战役','淮塔'],nanhu:['小南湖'],dishi:['点石园'],fuguo:['富国街'],dazhang:['大张','烙馍村'],diguo:['地锅鸡'],juanbing:['闫二姐'],lianglaifeng:['两来风']};
-const stays={museum:120,lake:120,mountain:90,huilong:60,hubu:60,xima:45,han:120,guishan:90,baolian:60,huanglou:45,huaita:60,nanhu:60,dishi:45,fuguo:60,dazhang:60,diguo:60,juanbing:25,lianglaifeng:30};
+const themes={han:{label:'两汉文化',words:['汉文化','两汉','汉代','汉墓','兵马俑','圣旨'],ids:['museum','han','guishan','dishi','shengzhi']},history:{label:'历史人文',words:['历史','人文','博物馆','古迹','文化'],cats:['history']},nature:{label:'湖山风景',words:['风景','自然','看湖','湖边','湖景','山水','日落','散步','拍照','湿地','公园','动物园','植物园'],cats:['nature']},street:{label:'老城街巷',words:['老城','街巷','逛街','街区','咖啡','夜游','商圈','乐园'],cats:['street']},food:{label:'徐州味道',words:['美食','吃','地锅','烙馍','早餐','小吃','卷饼','烧烤','羊肉','米线','辣饼','砂锅','甜品','素面'],cats:['food']}};
+const aliases={museum:['徐州博物馆','博物馆'],lake:['云龙湖'],mountain:['云龙山'],huilong:['回龙窝'],hubu:['户部山'],xima:['戏马台'],han:['汉文化景区','狮子山','兵马俑'],guishan:['龟山汉墓','龟山'],shengzhi:['圣旨博物馆'],baolian:['宝莲寺'],huanglou:['黄楼'],huaita:['淮海战役','淮塔'],nanhu:['小南湖'],dishi:['点石园'],fuguo:['富国街'],pengcheng:['彭城广场'],kuaizaiting:['快哉亭'],dalonghu:['大龙湖'],jinlonghu:['金龙湖'],pananhu:['潘安湖'],quanshan:['泉山森林公园'],zoo:['徐州动物园','动物园'],botanical:['徐州植物园','植物园'],leyuan:['徐州乐园'],olebao:['欧乐堡'],dazhang:['大张','烙馍村'],diguo:['地锅鸡','百味地锅鸡'],juanbing:['闫二姐'],lianglaifeng:['两来风'],jiaqing:['贾青','羊肉串'],azhe:['阿喆米线','米线'],sanzhiyang:['三只羊'],shiyi:['什一餐厅'],gaohuang:['高皇羊肉','羊肉馆'],guoji:['郭际','辣饼'],liuji:['刘记米线'],laojiadiguo:['老家地锅'],suanbaoyu:['蒜爆鱼'],baoliansumian:['宝莲寺素面','素面'],baoshifu:['鲍师傅'],yijiamixian:['壹家米线'],chenjiatamo:['沓馍'],duofulin:['多福临','砂锅居']};
+const stays={museum:120,lake:120,mountain:90,huilong:60,hubu:60,xima:45,han:120,guishan:90,shengzhi:60,baolian:60,huanglou:45,huaita:60,nanhu:60,dishi:45,fuguo:60,pengcheng:60,kuaizaiting:45,dalonghu:90,jinlonghu:60,pananhu:120,quanshan:90,zoo:120,botanical:90,leyuan:240,olebao:120,dazhang:60,diguo:60,juanbing:25,lianglaifeng:30,jiaqing:60,azhe:35,sanzhiyang:60,shiyi:60,gaohuang:50,guoji:20,liuji:30,laojiadiguo:60,suanbaoyu:60,baoliansumian:35,baoshifu:15,yijiamixian:30,chenjiatamo:25,duofulin:50};
 const modes={walk:'步行',transit:'公共交通',car:'打车 / 自驾'};
 function offset(lng,lat){const x=lng-105,y=lat-35,pi=Math.PI;let a=-100+2*x+3*y+.2*y*y+.1*x*y+.2*Math.sqrt(Math.abs(x));let b=300+x+2*y+.1*x*x+.1*x*y+.1*Math.sqrt(Math.abs(x));a+=(20*Math.sin(6*x*pi)+20*Math.sin(2*x*pi))*2/3;a+=(20*Math.sin(y*pi)+40*Math.sin(y*pi/3))*2/3;a+=(160*Math.sin(y*pi/12)+320*Math.sin(y*pi/30))*2/3;b+=(20*Math.sin(6*x*pi)+20*Math.sin(2*x*pi))*2/3;b+=(20*Math.sin(x*pi)+40*Math.sin(x*pi/3))*2/3;b+=(150*Math.sin(x*pi/12)+300*Math.sin(x*pi/30))*2/3;const rad=lat*pi/180,magic=1-.006693421622965943*Math.sin(rad)**2,rr=Math.sqrt(magic);return[a*180/((6378245*(1-.006693421622965943)/(magic*rr))*pi),b*180/(6378245/rr*Math.cos(rad)*pi)];}
 function coords(p){if(p.crs==='wgs84')return[p.lat,p.lng];let lat=p.lat,lng=p.lng;for(let i=0;i<3;i++){const d=offset(lng,lat);lat=p.lat-d[0];lng=p.lng-d[1];}return[lat,lng];}
@@ -23,11 +23,8 @@ function parse(query,places){
  if(origin){for(const term of [places.find(p=>p.id===origin).name,...(aliases[origin]||[])])positive=positive.replace(term,'');}
  let interests=Object.keys(themes).filter(k=>themes[k].words.some(w=>positive.includes(w)));
  if(interests.includes('han'))interests=interests.filter(k=>k!=='history');
- if(!origin&&/(?:从.+(?:出发|开始)|起点)/.test(q))warnings.push('未识别出发点：请在下方选择地点；当前从推荐首站开始计时，不含到达首站的交通。');
- if(/便宜|预算|免费|元|票价/.test(q))warnings.push('地点库没有完整价格数据，无法保证预算或免费条件。');
- if(/雨|下雪|室内/.test(q))warnings.push('尚无完整室内覆盖数据，无法保证全程避雨。');
- if(/今天|明天|周一|营业|开放|预约|排队|晚上|夜游|日落|早餐/.test(q))warnings.push('未接入开放时间、预约、天气或排队数据；时段要求需出发前核实。');
- if(lowWalk)warnings.push('少走路会限制接驳距离并避开云龙山、戏马台；景区内步行量及无障碍设施尚未核实。');
+ if(!origin&&/(?:从.+(?:出发|开始)|起点)/.test(q))warnings.push('未识别出发点，可在下方手动选择。');
+ if(lowWalk)warnings.push('已开启少走路模式，将控制步行距离并避开云龙山、戏马台。');
  const keywords=['项羽','苏轼','石刻','寺庙','建筑','玉器','陶俑','古民居','民俗','红色','缅怀','园林','蒜爆鱼','卷饼','烙馍','咖啡','黄河','登高','水岸'].filter(k=>positive.includes(k));
  return{query:q,minutes,mode,lowWalk,origin,interests,keywords,excluded:[...new Set(excluded)],named:[...new Set(named)],warnings};
 }
