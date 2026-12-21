@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#faf8f3">
+  <title>彭城三维 · 走遍五洲，难忘徐州</title>
+  <meta name="description" content="徐州全域文旅与美食三维数字沙盘，支持城市沙盘、三维蜂窝集聚、1 km 景食空间关联弧线与彭城文脉时间轴故事漫游。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23a6422c'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='43' fill='white'%3E徐%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="sandtable.css">
+</head>
+<body class="theme-paper">
+  <div id="stage" class="stage">
+    <canvas id="view" aria-label="徐州三维数字沙盘场景"></canvas>
+    <canvas id="marks" aria-label="徐州地点标注图层"></canvas>
+  </div>
+
+  <!-- Top Left Title -->
+  <header class="hud-brand">
+    <div class="brand-lockup">
+      <a class="seal" href="./index.html" title="返回二维城市地图">徐<br>州</a>
+      <div class="brand-title">
+        <h1>彭城三维</h1>
+        <p>XUZHOU · 3D CITY ATLAS</p>
+      </div>
+    </div>
+    <a class="brand-back" href="./index.html" title="返回二维交互地图">← 返回二维地图</a>
+  </header>
+
+  <!-- Top Center Mode Switcher -->
+  <nav class="hud-modes" aria-label="三维视图模式">
+    <button data-mode="sandtable" class="active">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>
+      <span>城市沙盘</span>
+    </button>
+    <button data-mode="hex">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 6.5v11L12 22l8-4.5v-11L12 2zm0 0v20M4 6.5l8 4.5 8-4.5"/></svg>
+      <span>资源集聚</span>
+    </button>
+    <button data-mode="link">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><circle cx="12" cy="6" r="3"/><path d="M7.5 14.4 10.5 8.6m3 0 3 5.8M9 17h6"/></svg>
+      <span>景食关联</span>
+    </button>
+    <button data-mode="timeline">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c3-7 6-10 8-10s5 3 8 10M12 8V4m-5 8h10"/><circle cx="12" cy="4" r="1.5"/></svg>
+      <span>文脉漫游</span>
+    </button>
+  </nav>
+
+  <!-- Top Right Quick Actions -->
+  <div class="hud-actions">
+    <button id="btnSearch" class="icon-btn" title="查找地点" aria-label="查找地点">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <button id="btnTheme" class="icon-btn" title="切换白昼画卷 / 墨黛夜游" aria-label="切换昼夜模式">
+      <svg id="iconTheme" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"/></svg>
+    </button>
+    <button id="btnTour" class="icon-btn tour-btn" title="城市巡航" aria-label="城市巡航">
+      <svg id="iconTour" viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19" fill="currentColor" stroke="none"/></svg>
+    </button>
+    <button id="btnInfo" class="icon-btn" title="沙盘说明" aria-label="沙盘说明">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7.5h.01"/></svg>
+    </button>
+  </div>
+
+  <!-- Left Filter & Layer Control Pill -->
+  <section class="hud-dock" aria-label="筛选与图层控制">
+    <div class="dock-row">
+      <button id="togglePlay" class="type-pill active" data-type="play" aria-pressed="true">
+        <i class="dot-play"></i><span>景点</span><strong id="cntPlay">60</strong>
+      </button>
+      <button id="toggleFood" class="type-pill active" data-type="food" aria-pressed="true">
+        <i class="dot-food"></i><span>美食</span><strong id="cntFood">94</strong>
+      </button>
+      <div class="dock-sep"></div>
+      <select id="districtSelect" class="dock-select" aria-label="按区县筛选">
+        <option value="all">徐州全市</option>
+      </select>
+      <button id="btnLayers" class="dock-icon" title="图层与垂直夸张" aria-label="图层与垂直夸张">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="17" r="2" fill="currentColor"/></svg>
+      </button>
+    </div>
+
+    <!-- Collapsible Source & Layer Drawer -->
+    <div id="layerDrawer" class="layer-drawer" hidden>
+      <div class="drawer-block">
+        <div class="drawer-head"><span>数据源筛选</span><button id="resetSource" class="mini-link">重置</button></div>
+        <div id="sourcePills" class="source-pills"></div>
+      </div>
+      <div class="drawer-block">
+        <div class="drawer-head"><span>三维地形夸张</span><strong id="exagVal">3.0×</strong></div>
+        <input id="exagSlider" type="range" min="1" max="5" step="0.2" value="3.0" aria-label="三维高度夸张倍率">
+      </div>
+      <div class="drawer-block">
+        <div class="drawer-head"><span>场景图层</span></div>
+        <div class="layer-checks">
+          <label><input type="checkbox" id="chkTerrain" checked>山体与等高线</label>
+          <label><input type="checkbox" id="chkWater" checked>湖泊与水系</label>
+          <label><input type="checkbox" id="chkRoads" checked>城市路网</label>
+          <label><input type="checkbox" id="chkBuildings" checked>三维建筑群</label>
+          <label><input type="checkbox" id="chkDistricts" checked>十区县界线</label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Context Bar (Mode-specific quick controls: Peak Hex / 1km Radius / Timeline Story) -->
+  <div id="modeContext" class="mode-context" hidden></div>
+
+  <!-- Search Floating Drawer -->
+  <section id="searchPanel" class="search-panel" hidden aria-label="搜索地点">
+    <div class="search-input-wrap">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="输入景点、美食、街区或区县名称…" autocomplete="off">
+      <button id="closeSearch" aria-label="关闭搜索">×</button>
+    </div>
+    <div id="searchResults" class="search-results"></div>
+  </section>
+
+  <!-- Right-side Camera Controls -->
+  <div class="hud-camera" aria-label="视角控制">
+    <button id="camNorth" class="cam-btn compass-btn" title="朝正北" aria-label="朝正北">
+      <svg id="compassNeedle" viewBox="0 0 24 24">
+        <polygon points="12,3 15.5,12 12,10.5 8.5,12" fill="#e8c488"/>
+        <polygon points="12,21 15.5,12 12,13.5 8.5,12" fill="currentColor" opacity="0.45"/>
+      </svg>
+      <span class="compass-n">N</span>
+    </button>
+    <div class="cam-group">
+      <button id="camIn" class="cam-btn" title="放大" aria-label="放大">＋</button>
+      <button id="camOut" class="cam-btn" title="缩小" aria-label="缩小">−</button>
+    </div>
+    <div class="cam-group">
+      <button id="camTilt" class="cam-btn" title="切换俯视 / 斜视" aria-label="切换俯视或斜视">
+        <svg viewBox="0 0 24 24"><path d="M4 16 8 9h8l4 7H4zM6 20h12"/></svg>
+      </button>
+      <button id="camOrbit" class="cam-btn" title="自动环绕" aria-label="自动环绕">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v5h-5"/></svg>
+      </button>
+      <button id="camReset" class="cam-btn" title="重置视角" aria-label="重置视角">
+        <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Right-side Detail / Hex / Association Drawer -->
+  <aside id="detailDrawer" class="detail-drawer" hidden aria-label="详情面板">
+    <button id="closeDrawer" class="drawer-close" aria-label="关闭面板">×</button>
+    <div id="drawerBody"></div>
+  </aside>
+
+  <!-- Timeline Story Card (Visible in 'timeline' mode) -->
+  <section id="timelineCard" class="timeline-card" hidden aria-label="彭城文脉时间轴">
+    <div class="tl-steps" id="tlSteps"></div>
+    <div class="tl-body" id="tlBody"></div>
+  </section>
+
+  <!-- Bottom Left Legend & Dynamic Scale Bar -->
+  <div class="hud-bottom-left">
+    <div class="hud-legend" id="hudLegend">
+      <span><i style="--dot:#a6422c"></i>历史人文</span>
+      <span><i style="--dot:#38796a"></i>湖山风景</span>
+      <span><i style="--dot:#bd7c22"></i>街巷休闲</span>
+      <span><i style="--dot:#c65d2f"></i>徐州美食</span>
+    </div>
+    <div class="hud-scale" aria-hidden="true">
+      <span id="scaleText">1 km</span>
+      <div id="scaleBar" class="scale-bar"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Center Camera Presets -->
+  <nav class="hud-presets" id="presetBar" aria-label="快捷视角"></nav>
+
+  <!-- Hover Tooltip -->
+  <div id="hoverTip" class="hover-tip" hidden></div>
+
+  <!-- Info Dialog -->
+  <dialog id="infoDialog">
+    <button id="closeInfo" class="drawer-close" aria-label="关闭说明">×</button>
+    <span class="eyebrow">PENGCHENG 3D ATLAS</span>
+    <h2>彭城三维 · 徐州文旅三维数字沙盘</h2>
+    <p>以三维地形、湖泊水系、干道网与城市建筑体块呈现徐州全域十区县市的 154 处文旅与美食空间格局。</p>
+    <ul class="info-list">
+      <li><b>城市沙盘</b>：左键拖动平移，右键（或按住 Shift 拖动）旋转与俯仰，滚轮缩放；点击聚合徽章可放大展开。</li>
+      <li><b>资源集聚</b>：三维蜂窝密度柱直观展示徐州文旅与餐饮的空间核密度峰值，点击任意蜂窝柱可查看网格内全部地点。</li>
+      <li><b>景食关联</b>：点击任意景点或美食，以三维光弧呈现周边 1 km 或 500 m 内的跨类联动。</li>
+      <li><b>文脉漫游</b>：沿「西楚雄风 → 大汉气象 → 苏轼彭城 → 明清烟火 → 现代湖山」五幕时间轴漫游彭城。</li>
+    </ul>
+  </dialog>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="data.js"></script>
+  <script src="data/xuzhou_3d_geo.js"></script>
+  <script src="sandtable.js"></script>
+</body>
+</html>

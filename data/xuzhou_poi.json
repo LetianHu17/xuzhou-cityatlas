@@ -2,8 +2,8 @@
   "city": "徐州",
   "is_sample": false,
   "coordinate_system": "GCJ-02",
-  "study_scope": "徐州市全部五个市辖区（泉山区、云龙区、鼓楼区、铜山区、贾汪区）的文旅游玩点与高德上榜实体美食门店；五区均同时有游玩与美食记录，不含下辖县及县级市。",
-  "collection_date": "2026-10-04/2026-11-29",
+  "study_scope": "徐州市全域十个县级行政区划（泉山区、云龙区、鼓楼区、铜山区、贾汪区、丰县、沛县、睢宁县、新沂市、邳州市），保留前期人工核对点位并整合高德扫街榜、大众点评必吃榜、文旅部国家级旅游休闲街区与夜间消费集聚区、国家A级旅游景区、国家文物局备案博物馆与国保单位、商务部中华老字号、江苏/徐州老字号及非遗传统饮食名录，地理坐标统一保持高德 GCJ-02。",
+  "collection_date": "2026-10-04/2026-12-17",
   "records": [
     {
       "id": "xz:museum",
@@ -22,10 +22,23 @@
         {
           "label": "高德网页｜徐州景点榜",
           "url": "https://www.amap.com/ranking/xuzhou/scenic"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        },
+        {
+          "label": "国家文物局｜备案博物馆与重点文保名录",
+          "url": "http://www.ncha.gov.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B020400196",
+      "data_sources": [
+        "高德扫街榜",
+        "A级旅游景区",
+        "文博与重点文保"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -46,10 +59,23 @@
         {
           "label": "徐州日报 · 街区介绍",
           "url": "https://jsnews.jschina.com.cn/xz/a/202311/t20231113_3317155.shtml"
+        },
+        {
+          "label": "文旅部｜第三批国家级旅游休闲街区（户部山—回龙窝街区）",
+          "url": "https://zwgk.mct.gov.cn/"
+        },
+        {
+          "label": "文旅部｜第一批国家级夜间文旅消费集聚区",
+          "url": "https://zwgk.mct.gov.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B02040TYOK",
+      "data_sources": [
+        "文旅部国家级旅游休闲街区",
+        "高德扫街榜",
+        "夜间文旅消费集聚区"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -66,10 +92,28 @@
         {
           "label": "高德地图 POI",
           "url": "https://www.amap.com/place/BZBGQ20136"
+        },
+        {
+          "label": "文旅部｜第三批国家级旅游休闲街区（户部山—回龙窝街区）",
+          "url": "https://zwgk.mct.gov.cn/"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        },
+        {
+          "label": "文旅部｜第一批国家级夜间文旅消费集聚区",
+          "url": "https://zwgk.mct.gov.cn/"
         }
       ],
       "checked_at": "2026-10-04",
       "amap_poi_id": "BZBGQ20136",
+      "data_sources": [
+        "文旅部国家级旅游休闲街区",
+        "高德扫街榜",
+        "A级旅游景区",
+        "夜间文旅消费集聚区"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -86,10 +130,23 @@
         {
           "label": "高德地图 POI",
           "url": "https://www.amap.com/place/B020400B9U"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        },
+        {
+          "label": "国家文物局｜备案博物馆与重点文保名录",
+          "url": "http://www.ncha.gov.cn/"
         }
       ],
       "checked_at": "2026-10-04",
       "amap_poi_id": "B020400B9U",
+      "data_sources": [
+        "高德扫街榜",
+        "A级旅游景区",
+        "文博与重点文保"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -110,10 +167,23 @@
         {
           "label": "江苏与台湾 · 汉文化景区",
           "url": "https://www.jsstb.gov.cn/view/202012/t20201210_12310734.htm"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        },
+        {
+          "label": "国家文物局｜备案博物馆与重点文保名录",
+          "url": "http://www.ncha.gov.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFF9QNFI",
+      "data_sources": [
+        "高德扫街榜",
+        "A级旅游景区",
+        "文博与重点文保"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -134,10 +204,18 @@
         {
           "label": "高德网页｜徐州景点榜",
           "url": "https://www.amap.com/ranking/xuzhou/scenic"
+        },
+        {
+          "label": "国家文物局｜备案博物馆与重点文保名录",
+          "url": "http://www.ncha.gov.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B020402EPD",
+      "data_sources": [
+        "高德扫街榜",
+        "文博与重点文保"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -154,10 +232,17 @@
         {
           "label": "OpenStreetMap 实体点位",
           "url": "https://www.openstreetmap.org/search?query=%E5%BE%90%E5%B7%9E%E5%9C%A3%E6%97%A8%E5%8D%9A%E7%89%A9%E9%A6%86"
+        },
+        {
+          "label": "国家文物局｜备案博物馆与重点文保名录",
+          "url": "http://www.ncha.gov.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": null,
+      "data_sources": [
+        "文博与重点文保"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "wgs84_converted"
     },
@@ -182,6 +267,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B02040RDFT",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -202,6 +290,9 @@
       ],
       "checked_at": "2026-10-04",
       "amap_poi_id": "B020404VNN",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -218,10 +309,23 @@
         {
           "label": "高德地图 POI",
           "url": "https://www.amap.com/place/B020402KSG"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        },
+        {
+          "label": "国家文物局｜备案博物馆与重点文保名录",
+          "url": "http://www.ncha.gov.cn/"
         }
       ],
       "checked_at": "2026-10-04",
       "amap_poi_id": "B020402KSG",
+      "data_sources": [
+        "高德扫街榜",
+        "A级旅游景区",
+        "文博与重点文保"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -242,10 +346,18 @@
         {
           "label": "云龙湖景区官网",
           "url": "https://www.ylhjq.cn/"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFF4WG7B",
+      "data_sources": [
+        "高德扫街榜",
+        "A级旅游景区"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -266,6 +378,9 @@
       ],
       "checked_at": "2026-10-04",
       "amap_poi_id": "B020400B9Y",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -286,6 +401,9 @@
       ],
       "checked_at": "2026-10-04",
       "amap_poi_id": "B0KKFPPXR5",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -306,6 +424,9 @@
       ],
       "checked_at": "2026-10-04",
       "amap_poi_id": "B0FFGXK0PD",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -322,10 +443,22 @@
         {
           "label": "OpenStreetMap 实体点位",
           "url": "https://www.openstreetmap.org/search?query=%E5%BF%AB%E5%93%89%E4%BA%AD%E5%85%AC%E5%9B%AD%20%E5%BE%90%E5%B7%9E"
+        },
+        {
+          "label": "文旅部｜第三批国家级旅游休闲街区（户部山—回龙窝街区）",
+          "url": "https://zwgk.mct.gov.cn/"
+        },
+        {
+          "label": "文旅部｜第一批国家级夜间文旅消费集聚区",
+          "url": "https://zwgk.mct.gov.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": null,
+      "data_sources": [
+        "文旅部国家级旅游休闲街区",
+        "夜间文旅消费集聚区"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "wgs84_converted"
     },
@@ -346,10 +479,18 @@
         {
           "label": "高德地图 POI",
           "url": "https://www.amap.com/place/B0FFG7PCOB"
+        },
+        {
+          "label": "徐州非物质文化遗产｜传统饮食技艺名录",
+          "url": "https://www.ihchina.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFG7PCOB",
+      "data_sources": [
+        "高德扫街榜",
+        "非遗传统饮食"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -370,10 +511,18 @@
         {
           "label": "高德地图 POI",
           "url": "https://www.amap.com/place/B0K2VU9ZE0"
+        },
+        {
+          "label": "徐州非物质文化遗产｜传统饮食技艺名录",
+          "url": "https://www.ihchina.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0K2VU9ZE0",
+      "data_sources": [
+        "高德扫街榜",
+        "非遗传统饮食"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -394,6 +543,9 @@
       ],
       "checked_at": "2026-10-04",
       "amap_poi_id": "B0JGL7K6CR",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -410,10 +562,23 @@
         {
           "label": "高德地图 POI",
           "url": "https://www.amap.com/place/B0FFF47OMS"
+        },
+        {
+          "label": "商务部｜中华老字号名录（两来风）",
+          "url": "https://www.mofcom.gov.cn/"
+        },
+        {
+          "label": "徐州非物质文化遗产｜传统饮食技艺名录",
+          "url": "https://www.ihchina.cn/"
         }
       ],
       "checked_at": "2026-10-04",
       "amap_poi_id": "B0FFF47OMS",
+      "data_sources": [
+        "商务部中华老字号",
+        "高德扫街榜",
+        "非遗传统饮食"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -438,10 +603,18 @@
         {
           "label": "高德地图 POI",
           "url": "https://www.amap.com/place/B0FFHZXGRS"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFHZXGRS",
+      "data_sources": [
+        "高德扫街榜",
+        "A级旅游景区"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -470,6 +643,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B02040T3T4",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -494,10 +670,18 @@
         {
           "label": "高德地图 POI",
           "url": "https://www.amap.com/place/B0FFKG9FEW"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFKG9FEW",
+      "data_sources": [
+        "高德扫街榜",
+        "A级旅游景区"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -526,6 +710,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFK9VAKO",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -554,6 +741,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B020400C7P",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -582,6 +772,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B020401IHV",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -610,6 +803,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFH5BBX5",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -634,10 +830,18 @@
         {
           "label": "高德地图 POI",
           "url": "https://www.amap.com/place/B0204057WR"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0204057WR",
+      "data_sources": [
+        "高德扫街榜",
+        "A级旅游景区"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -666,6 +870,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B02040RDDJ",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -694,6 +901,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFMHD4UC",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -718,6 +928,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B02040RKU9",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -738,10 +951,18 @@
         {
           "label": "高德地图 POI",
           "url": "https://www.amap.com/place/B02040RNH5"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B02040RNH5",
+      "data_sources": [
+        "高德扫街榜",
+        "A级旅游景区"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -766,6 +987,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFGESMMD",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -790,6 +1014,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B020400CA8",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -814,6 +1041,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFKQEG3S",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -846,6 +1076,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0KDGXSYI1",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -878,6 +1111,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFHBUD1R",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -906,10 +1142,18 @@
         {
           "label": "高德地图 POI",
           "url": "https://www.amap.com/place/B0J0ACB00R"
+        },
+        {
+          "label": "徐州非物质文化遗产｜传统饮食技艺名录",
+          "url": "https://www.ihchina.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0J0ACB00R",
+      "data_sources": [
+        "高德扫街榜",
+        "非遗传统饮食"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -942,6 +1186,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0IKNC5RGM",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -970,10 +1217,18 @@
         {
           "label": "高德地图 POI",
           "url": "https://www.amap.com/place/B0FFG937G0"
+        },
+        {
+          "label": "大众点评｜徐州必吃榜",
+          "url": "https://www.dianping.com/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFG937G0",
+      "data_sources": [
+        "大众点评必吃榜",
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1014,6 +1269,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFFV32DS",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1046,6 +1304,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B020401DWM",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1078,6 +1339,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFFV2GSS",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1106,10 +1370,18 @@
         {
           "label": "高德地图 POI",
           "url": "https://www.amap.com/place/B020401LYF"
+        },
+        {
+          "label": "徐州非物质文化遗产｜传统饮食技艺名录",
+          "url": "https://www.ihchina.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B020401LYF",
+      "data_sources": [
+        "高德扫街榜",
+        "非遗传统饮食"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1138,10 +1410,18 @@
         {
           "label": "高德地图 POI",
           "url": "https://www.amap.com/place/B0IAJAT14D"
+        },
+        {
+          "label": "大众点评｜徐州必吃榜",
+          "url": "https://www.dianping.com/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0IAJAT14D",
+      "data_sources": [
+        "大众点评必吃榜",
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1174,6 +1454,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFG32PRN",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1206,6 +1489,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFG8IHDG",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1238,6 +1524,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0H2NCH5XF",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1270,6 +1559,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFLAMOWN",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1302,6 +1594,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0JKSZSLE9",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1334,6 +1629,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0G1S66LI8",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1362,10 +1660,18 @@
         {
           "label": "高德地图 POI",
           "url": "https://www.amap.com/place/B0FFGKAST4"
+        },
+        {
+          "label": "大众点评｜徐州必吃榜",
+          "url": "https://www.dianping.com/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFGKAST4",
+      "data_sources": [
+        "大众点评必吃榜",
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1390,6 +1696,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFIVCBNX",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1414,6 +1723,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFFV3GXN",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1438,6 +1750,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFG45S7C",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1462,6 +1777,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B020404USV",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1486,6 +1804,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFGF6FVD",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1518,6 +1839,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFGWVYC9",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1542,6 +1866,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFHDXE4B",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1566,6 +1893,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B020402ATU",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1594,6 +1924,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFGIUH0L",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1622,6 +1955,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B02040TRAL",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1650,6 +1986,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B020401IIN",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1674,6 +2013,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0JRCM46CO",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1702,6 +2044,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B02040TRB2",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1730,6 +2075,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFFPGC13",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1758,6 +2106,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0GU3CJ9R8",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1782,6 +2133,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0K3UBNF2F",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1810,6 +2164,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFF4V635",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1838,6 +2195,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFFNJSW5",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1862,6 +2222,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0KGNHZJYP",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1890,6 +2253,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0KAYC2FAW",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1918,6 +2284,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFGIDFG0",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1942,6 +2311,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0H1P7RYWE",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1970,6 +2342,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFJ3TGI3",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -1998,6 +2373,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0J1AZ1LYV",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -2026,6 +2404,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFFQ6K9I",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -2050,6 +2431,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFK92OI2",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -2074,6 +2458,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFKSER22",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -2098,6 +2485,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0ID6U2RJX",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -2122,6 +2512,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0J2R1XHK5",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -2146,6 +2539,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFFFECT4",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -2170,6 +2566,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFFS57AX",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -2194,6 +2593,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFFTVRXM",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -2218,6 +2620,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFH1N8A0",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -2242,6 +2647,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFHIQEPX",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -2262,10 +2670,18 @@
         {
           "label": "高德地图 POI",
           "url": "https://www.amap.com/place/B0FFIP3L05"
+        },
+        {
+          "label": "徐州非物质文化遗产｜传统饮食技艺名录",
+          "url": "https://www.ihchina.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFIP3L05",
+      "data_sources": [
+        "高德扫街榜",
+        "非遗传统饮食"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -2290,6 +2706,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B020401QOX",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -2314,6 +2733,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFFUCNYJ",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -2338,6 +2760,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFFV32FN",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -2362,8 +2787,1535 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFGKLWWN",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
+    },
+    {
+      "id": "xz:mashijie",
+      "name": "马市街饣它汤(解放路总店)",
+      "resource_type": "food",
+      "original_category": "早餐小吃",
+      "standard_category": "小吃门店",
+      "longitude": 117.191631,
+      "latitude": 34.256761,
+      "district": "云龙区",
+      "source": [
+        {
+          "label": "商务部｜中华老字号名录（马市街饣它汤）",
+          "url": "https://www.mofcom.gov.cn/"
+        },
+        {
+          "label": "徐州非物质文化遗产｜传统饮食技艺名录",
+          "url": "https://www.ihchina.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "商务部中华老字号",
+        "非遗传统饮食"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:lianglaifeng_wenting",
+      "name": "两来风(文亭街店)",
+      "resource_type": "food",
+      "original_category": "早餐小吃",
+      "standard_category": "小吃门店",
+      "longitude": 117.184185,
+      "latitude": 34.261024,
+      "district": "泉山区",
+      "source": [
+        {
+          "label": "商务部｜中华老字号名录（两来风）",
+          "url": "https://www.mofcom.gov.cn/"
+        },
+        {
+          "label": "徐州非物质文化遗产｜传统饮食技艺名录",
+          "url": "https://www.ihchina.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "商务部中华老字号",
+        "非遗传统饮食"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:shiyi_kuangshan",
+      "name": "什一餐厅(矿山东路店)",
+      "resource_type": "food",
+      "original_category": "徐州家常菜",
+      "standard_category": "正餐门店",
+      "longitude": 117.158719,
+      "latitude": 34.263184,
+      "district": "泉山区",
+      "source": [
+        {
+          "label": "大众点评｜徐州必吃榜",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "大众点评必吃榜"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:sugongwashe",
+      "name": "苏公瓦舍茶宴(云龙湖店)",
+      "resource_type": "food",
+      "original_category": "徐州菜",
+      "standard_category": "正餐门店",
+      "longitude": 117.168126,
+      "latitude": 34.249288,
+      "district": "泉山区",
+      "source": [
+        {
+          "label": "大众点评｜徐州必吃榜",
+          "url": "https://www.dianping.com/"
+        },
+        {
+          "label": "徐州非物质文化遗产｜传统饮食技艺名录",
+          "url": "https://www.ihchina.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "大众点评必吃榜",
+        "非遗传统饮食"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:sanzhiyang_minxiang",
+      "name": "绿地三只羊羊肉串(民祥园店)",
+      "resource_type": "food",
+      "original_category": "徐州烧烤",
+      "standard_category": "正餐门店",
+      "longitude": 117.238758,
+      "latitude": 34.243088,
+      "district": "云龙区",
+      "source": [
+        {
+          "label": "大众点评｜徐州必吃榜",
+          "url": "https://www.dianping.com/"
+        },
+        {
+          "label": "徐州非物质文化遗产｜传统饮食技艺名录",
+          "url": "https://www.ihchina.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "大众点评必吃榜",
+        "非遗传统饮食"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:jiuli_yangtang",
+      "name": "九里羊汤馆(鼓楼园林店)",
+      "resource_type": "food",
+      "original_category": "羊肉馆",
+      "standard_category": "正餐门店",
+      "longitude": 117.14557,
+      "latitude": 34.308454,
+      "district": "鼓楼区",
+      "source": [
+        {
+          "label": "大众点评｜徐州必吃榜",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "大众点评必吃榜"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:laoliuzhong",
+      "name": "老六中米线",
+      "resource_type": "food",
+      "original_category": "米线",
+      "standard_category": "小吃门店",
+      "longitude": 117.175888,
+      "latitude": 34.22983,
+      "district": "泉山区",
+      "source": [
+        {
+          "label": "大众点评｜徐州必吃榜",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "大众点评必吃榜"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:chenyidao",
+      "name": "陈一道辣椒炒肉·徐州菜(六中店)",
+      "resource_type": "food",
+      "original_category": "徐州家常菜",
+      "standard_category": "正餐门店",
+      "longitude": 117.190911,
+      "latitude": 34.248103,
+      "district": "云龙区",
+      "source": [
+        {
+          "label": "大众点评｜徐州必吃榜",
+          "url": "https://www.dianping.com/"
+        },
+        {
+          "label": "徐州非物质文化遗产｜传统饮食技艺名录",
+          "url": "https://www.ihchina.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "大众点评必吃榜",
+        "非遗传统饮食"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:xiangjian",
+      "name": "乡间小酒馆特色地锅鸡(火车站店)",
+      "resource_type": "food",
+      "original_category": "地锅菜",
+      "standard_category": "正餐门店",
+      "longitude": 117.227083,
+      "latitude": 34.262585,
+      "district": "云龙区",
+      "source": [
+        {
+          "label": "大众点评｜徐州必吃榜",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "大众点评必吃榜"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:qibaisui",
+      "name": "七百岁羊肉馆(湖滨店)",
+      "resource_type": "food",
+      "original_category": "羊肉馆",
+      "standard_category": "正餐门店",
+      "longitude": 117.157543,
+      "latitude": 34.248123,
+      "district": "泉山区",
+      "source": [
+        {
+          "label": "大众点评｜徐州必吃榜",
+          "url": "https://www.dianping.com/"
+        },
+        {
+          "label": "徐州非物质文化遗产｜传统饮食技艺名录",
+          "url": "https://www.ihchina.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "大众点评必吃榜",
+        "非遗传统饮食"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:heiniuwushuang",
+      "name": "黑牛无双·徐州烤肉(解放北路店)",
+      "resource_type": "food",
+      "original_category": "徐州烧烤",
+      "standard_category": "正餐门店",
+      "longitude": 117.183405,
+      "latitude": 34.268946,
+      "district": "泉山区",
+      "source": [
+        {
+          "label": "大众点评｜徐州必吃榜",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "大众点评必吃榜"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:jiayoumeiwei",
+      "name": "家有美味(户部山店)",
+      "resource_type": "food",
+      "original_category": "徐州家常菜",
+      "standard_category": "正餐门店",
+      "longitude": 117.195783,
+      "latitude": 34.251281,
+      "district": "云龙区",
+      "source": [
+        {
+          "label": "大众点评｜徐州必吃榜",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "大众点评必吃榜"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:yihong",
+      "name": "奕宏饺子楼(朱庄小区店)",
+      "resource_type": "food",
+      "original_category": "早餐小吃",
+      "standard_category": "小吃门店",
+      "longitude": 117.200349,
+      "latitude": 34.288435,
+      "district": "鼓楼区",
+      "source": [
+        {
+          "label": "大众点评｜徐州必吃榜",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "大众点评必吃榜"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:lejianshan",
+      "name": "乐见山四川小吃功夫馆(兴隆大厦店)",
+      "resource_type": "food",
+      "original_category": "街头小吃",
+      "standard_category": "小吃门店",
+      "longitude": 117.191201,
+      "latitude": 34.265972,
+      "district": "鼓楼区",
+      "source": [
+        {
+          "label": "大众点评｜徐州必吃榜",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "大众点评必吃榜"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:jiaqing_yuanqiao",
+      "name": "贾青羊肉串(袁桥店)",
+      "resource_type": "food",
+      "original_category": "徐州烧烤",
+      "standard_category": "正餐门店",
+      "longitude": 117.196641,
+      "latitude": 34.254125,
+      "district": "云龙区",
+      "source": [
+        {
+          "label": "大众点评｜徐州必吃榜",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "大众点评必吃榜"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:chenyang_yangrou",
+      "name": "晨阳羊肉馆",
+      "resource_type": "food",
+      "original_category": "羊肉馆",
+      "standard_category": "正餐门店",
+      "longitude": 117.19065,
+      "latitude": 34.25495,
+      "district": "云龙区",
+      "source": [
+        {
+          "label": "大众点评｜徐州必吃榜",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "大众点评必吃榜"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:malingshan",
+      "name": "马陵山风景名胜区",
+      "resource_type": "play",
+      "original_category": "山景",
+      "standard_category": "自然景观",
+      "longitude": 118.354032,
+      "latitude": 34.194538,
+      "district": "新沂市",
+      "source": [
+        {
+          "label": "高德网页｜新沂市景点榜",
+          "url": "https://www.amap.com/ranking/xuzhou/scenic/320381"
+        },
+        {
+          "label": "高德地图 POI",
+          "url": "https://www.amap.com/place/B020402ESF"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": "B020402ESF",
+      "data_sources": [
+        "高德扫街榜",
+        "A级旅游景区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "amap_gcj02"
+    },
+    {
+      "id": "xz:yaowan",
+      "name": "窑湾古镇",
+      "resource_type": "play",
+      "original_category": "古镇",
+      "standard_category": "历史文化",
+      "longitude": 118.072791,
+      "latitude": 34.176714,
+      "district": "新沂市",
+      "source": [
+        {
+          "label": "高德网页｜新沂市景点榜",
+          "url": "https://www.amap.com/ranking/xuzhou/scenic/320381"
+        },
+        {
+          "label": "高德地图 POI",
+          "url": "https://www.amap.com/place/B02040R3VT"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": "B02040R3VT",
+      "data_sources": [
+        "高德扫街榜",
+        "A级旅游景区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "amap_gcj02"
+    },
+    {
+      "id": "xz:luomahu",
+      "name": "新沂骆马湖旅游度假区",
+      "resource_type": "play",
+      "original_category": "湖景",
+      "standard_category": "自然景观",
+      "longitude": 118.102987,
+      "latitude": 34.14206,
+      "district": "新沂市",
+      "source": [
+        {
+          "label": "OpenStreetMap 实体点位",
+          "url": "https://www.openstreetmap.org/search?query=%E9%AA%86%E9%A9%AC%E6%B9%96%20%E6%96%B0%E6%B2%82"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:yaowanchuancai",
+      "name": "窑湾船菜馆(古镇店)",
+      "resource_type": "food",
+      "original_category": "徐州菜",
+      "standard_category": "正餐门店",
+      "longitude": 118.07325,
+      "latitude": 34.17695,
+      "district": "新沂市",
+      "source": [
+        {
+          "label": "新沂窑湾古镇文旅美食资料",
+          "url": "https://www.amap.com/place/B02040R3VT"
+        },
+        {
+          "label": "徐州非物质文化遗产｜传统饮食技艺名录",
+          "url": "https://www.ihchina.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "非遗传统饮食"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:xinyi_adu",
+      "name": "阿杜酸菜鱼(建邺路店)",
+      "resource_type": "food",
+      "original_category": "徐州家常菜",
+      "standard_category": "正餐门店",
+      "longitude": 118.360195,
+      "latitude": 34.36357,
+      "district": "新沂市",
+      "source": [
+        {
+          "label": "新沂城区公开餐饮名录",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:xinyi_ehuo",
+      "name": "鹅货·火焰醉鹅(新沂水街店)",
+      "resource_type": "food",
+      "original_category": "地锅菜",
+      "standard_category": "正餐门店",
+      "longitude": 118.35232,
+      "latitude": 34.369563,
+      "district": "新沂市",
+      "source": [
+        {
+          "label": "新沂城区公开餐饮名录",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:aishan",
+      "name": "艾山风景名胜区",
+      "resource_type": "play",
+      "original_category": "山景",
+      "standard_category": "自然景观",
+      "longitude": 117.968975,
+      "latitude": 34.509584,
+      "district": "邳州市",
+      "source": [
+        {
+          "label": "高德网页｜邳州市景点榜",
+          "url": "https://www.amap.com/ranking/xuzhou/scenic/320382"
+        },
+        {
+          "label": "高德地图 POI",
+          "url": "https://www.amap.com/place/B0FFGGZ6IL"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": "B0FFGGZ6IL",
+      "data_sources": [
+        "高德扫街榜",
+        "A级旅游景区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:taohuadao",
+      "name": "桃花岛公园",
+      "resource_type": "play",
+      "original_category": "公园",
+      "standard_category": "公园与休闲",
+      "longitude": 117.986923,
+      "latitude": 34.30462,
+      "district": "邳州市",
+      "source": [
+        {
+          "label": "高德网页｜邳州市景点榜",
+          "url": "https://www.amap.com/ranking/xuzhou/scenic/320382"
+        },
+        {
+          "label": "高德地图 POI",
+          "url": "https://www.amap.com/place/B0GRYHUAGL"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": "B0GRYHUAGL",
+      "data_sources": [
+        "高德扫街榜"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:yinxing_tunnel",
+      "name": "邳州银杏时光隧道",
+      "resource_type": "play",
+      "original_category": "森林公园",
+      "standard_category": "自然景观",
+      "longitude": 118.037664,
+      "latitude": 34.536234,
+      "district": "邳州市",
+      "source": [
+        {
+          "label": "OpenStreetMap 实体点位",
+          "url": "https://www.openstreetmap.org/search?query=%E9%93%81%E5%AF%8C%E9%95%87%20%E9%82%B3%E5%B7%9E"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:pizhou_jinpeng",
+      "name": "忆江南·金鹏船宴",
+      "resource_type": "food",
+      "original_category": "徐州菜",
+      "standard_category": "正餐门店",
+      "longitude": 117.9756,
+      "latitude": 34.31185,
+      "district": "邳州市",
+      "source": [
+        {
+          "label": "邳州城区公开餐饮名录",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:pizhou_zhuoya",
+      "name": "捉鸭记(青年路店)",
+      "resource_type": "food",
+      "original_category": "徐州家常菜",
+      "standard_category": "正餐门店",
+      "longitude": 117.97945,
+      "latitude": 34.31642,
+      "district": "邳州市",
+      "source": [
+        {
+          "label": "邳州城区公开餐饮名录",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:liubang_hometown",
+      "name": "汉皇祖陵·刘邦故里文化景区",
+      "resource_type": "play",
+      "original_category": "古迹",
+      "standard_category": "历史文化",
+      "longitude": 116.51797,
+      "latitude": 34.731989,
+      "district": "丰县",
+      "source": [
+        {
+          "label": "OpenStreetMap 实体点位",
+          "url": "https://www.openstreetmap.org/search?query=%E6%B1%89%E7%9A%87%E7%A5%96%E9%99%B5%20%E4%B8%B0%E5%8E%BF"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "A级旅游景区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:fengming_park",
+      "name": "丰县凤鸣公园",
+      "resource_type": "play",
+      "original_category": "公园",
+      "standard_category": "公园与休闲",
+      "longitude": 116.596043,
+      "latitude": 34.696162,
+      "district": "丰县",
+      "source": [
+        {
+          "label": "OpenStreetMap 实体点位",
+          "url": "https://www.openstreetmap.org/search?query=%E5%87%A4%E9%B8%A3%E5%9B%AD%20%E4%B8%B0%E5%8E%BF"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:dashahe",
+      "name": "丰县大沙河国家湿地公园",
+      "resource_type": "play",
+      "original_category": "湿地",
+      "standard_category": "自然景观",
+      "longitude": 116.576906,
+      "latitude": 34.494578,
+      "district": "丰县",
+      "source": [
+        {
+          "label": "OpenStreetMap 实体点位",
+          "url": "https://www.openstreetmap.org/search?query=%E5%A4%A7%E6%B2%99%E6%B2%B3%E5%9B%BD%E5%AE%B6%E6%B9%BF%E5%9C%B0%E5%85%AC%E5%9B%AD%20%E4%B8%B0%E5%8E%BF"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "A级旅游景区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:fengxian_aqing",
+      "name": "阿庆大碗鸡汤(丰县店)",
+      "resource_type": "food",
+      "original_category": "街头小吃",
+      "standard_category": "小吃门店",
+      "longitude": 116.640664,
+      "latitude": 34.689297,
+      "district": "丰县",
+      "source": [
+        {
+          "label": "丰县城区公开餐饮名录",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:fengxian_fandian",
+      "name": "丰县饭店·餐厅",
+      "resource_type": "food",
+      "original_category": "徐州菜",
+      "standard_category": "正餐门店",
+      "longitude": 116.655088,
+      "latitude": 34.694692,
+      "district": "丰县",
+      "source": [
+        {
+          "label": "丰县城区公开餐饮名录",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:peixian_hancheng",
+      "name": "沛县汉城景区",
+      "resource_type": "play",
+      "original_category": "古迹",
+      "standard_category": "历史文化",
+      "longitude": 116.949792,
+      "latitude": 34.714984,
+      "district": "沛县",
+      "source": [
+        {
+          "label": "OpenStreetMap 实体点位",
+          "url": "https://www.openstreetmap.org/search?query=%E6%B2%9B%E5%9F%8E%E8%A1%97%E9%81%93%20%E6%B2%9B%E5%8E%BF"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "A级旅游景区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:qingjing_lengmian",
+      "name": "庆景羊肉冷面总店",
+      "resource_type": "food",
+      "original_category": "面馆快餐",
+      "standard_category": "小吃门店",
+      "longitude": 116.915124,
+      "latitude": 34.754898,
+      "district": "沛县",
+      "source": [
+        {
+          "label": "高德网页｜沛县美食榜",
+          "url": "https://www.amap.com/ranking/xuzhou/food/320322"
+        },
+        {
+          "label": "高德地图 POI",
+          "url": "https://www.amap.com/place/B0HBT53VOG"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": "B0HBT53VOG",
+      "data_sources": [
+        "高德扫街榜"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "amap_gcj02"
+    },
+    {
+      "id": "xz:peixian_guangdian",
+      "name": "广电冷面(东风路店)",
+      "resource_type": "food",
+      "original_category": "面馆快餐",
+      "standard_category": "小吃门店",
+      "longitude": 116.9438,
+      "latitude": 34.7262,
+      "district": "沛县",
+      "source": [
+        {
+          "label": "沛县地方美食公开资料",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:jiudingshan",
+      "name": "徐州九顶山野生动物园",
+      "resource_type": "play",
+      "original_category": "动物园",
+      "standard_category": "公园与休闲",
+      "longitude": 117.687753,
+      "latitude": 33.953509,
+      "district": "睢宁县",
+      "source": [
+        {
+          "label": "高德网页｜睢宁县景点榜",
+          "url": "https://www.amap.com/ranking/xuzhou/scenic/320324"
+        },
+        {
+          "label": "高德地图 POI",
+          "url": "https://www.amap.com/place/B0HUUZQCLD"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": "B0HUUZQCLD",
+      "data_sources": [
+        "高德扫街榜",
+        "A级旅游景区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "amap_gcj02"
+    },
+    {
+      "id": "xz:shuiyue_temple",
+      "name": "水月禅寺",
+      "resource_type": "play",
+      "original_category": "寺庙",
+      "standard_category": "历史文化",
+      "longitude": 117.894097,
+      "latitude": 33.923857,
+      "district": "睢宁县",
+      "source": [
+        {
+          "label": "OpenStreetMap 实体点位",
+          "url": "https://www.openstreetmap.org/search?query=%E6%B0%B4%E6%9C%88%E7%A6%85%E5%AF%BA%20%E7%9D%A2%E5%AE%81"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "A级旅游景区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:suining_zhang",
+      "name": "张大师鸭爪爪特色hi锅",
+      "resource_type": "food",
+      "original_category": "砂锅菜",
+      "standard_category": "正餐门店",
+      "longitude": 117.932746,
+      "latitude": 33.898125,
+      "district": "睢宁县",
+      "source": [
+        {
+          "label": "睢宁县城公开餐饮名录",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:suining_baozi",
+      "name": "可口香鲜肉大包(永安路店)",
+      "resource_type": "food",
+      "original_category": "早餐小吃",
+      "standard_category": "小吃门店",
+      "longitude": 117.941325,
+      "latitude": 33.913626,
+      "district": "睢宁县",
+      "source": [
+        {
+          "label": "睢宁县城公开餐饮名录",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:dugonghu",
+      "name": "督公湖风景区",
+      "resource_type": "play",
+      "original_category": "湖景",
+      "standard_category": "自然景观",
+      "longitude": 117.561226,
+      "latitude": 34.446571,
+      "district": "贾汪区",
+      "source": [
+        {
+          "label": "江苏省文旅厅｜国家4A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "A级旅游景区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:moshangji",
+      "name": "贾汪墨上集文化园",
+      "resource_type": "play",
+      "original_category": "历史街区",
+      "standard_category": "历史文化",
+      "longitude": 117.398299,
+      "latitude": 34.324306,
+      "district": "贾汪区",
+      "source": [
+        {
+          "label": "江苏省文旅厅｜国家4A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "A级旅游景区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:pananshuizhen",
+      "name": "潘安水镇",
+      "resource_type": "play",
+      "original_category": "历史街区",
+      "standard_category": "商业与娱乐",
+      "longitude": 117.378584,
+      "latitude": 34.366677,
+      "district": "贾汪区",
+      "source": [
+        {
+          "label": "江苏省文旅厅｜第三批省级夜间文旅消费集聚区",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "夜间文旅消费集聚区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:lvliangshan",
+      "name": "徐州吕梁山旅游度假区·悬水湖",
+      "resource_type": "play",
+      "original_category": "湖景",
+      "standard_category": "自然景观",
+      "longitude": 117.4682,
+      "latitude": 34.1625,
+      "district": "铜山区",
+      "source": [
+        {
+          "label": "江苏省文旅厅｜国家4A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "A级旅游景区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:bajianquan",
+      "name": "汉王拔剑泉景区",
+      "resource_type": "play",
+      "original_category": "山景",
+      "standard_category": "自然景观",
+      "longitude": 117.103751,
+      "latitude": 34.182273,
+      "district": "铜山区",
+      "source": [
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "A级旅游景区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:weishanhu",
+      "name": "微山湖千岛湿地景区",
+      "resource_type": "play",
+      "original_category": "湿地",
+      "standard_category": "自然景观",
+      "longitude": 116.809469,
+      "latitude": 34.904917,
+      "district": "沛县",
+      "source": [
+        {
+          "label": "江苏省文旅厅｜国家4A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "A级旅游景区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:tushanguzhen",
+      "name": "土山古镇景区",
+      "resource_type": "play",
+      "original_category": "古镇",
+      "standard_category": "历史文化",
+      "longitude": 117.845467,
+      "latitude": 34.226161,
+      "district": "邳州市",
+      "source": [
+        {
+          "label": "徐州文旅｜A级旅游景区与历史文化名镇名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "A级旅游景区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:han_stone",
+      "name": "徐州汉画像石艺术馆",
+      "resource_type": "play",
+      "original_category": "博物馆",
+      "standard_category": "博物馆与展览",
+      "longitude": 117.177198,
+      "latitude": 34.240308,
+      "district": "泉山区",
+      "source": [
+        {
+          "label": "国家文物局｜备案博物馆名录",
+          "url": "http://www.ncha.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "文博与重点文保",
+        "A级旅游景区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:huaihai_museum",
+      "name": "淮海战役纪念馆",
+      "resource_type": "play",
+      "original_category": "博物馆",
+      "standard_category": "博物馆与展览",
+      "longitude": 117.199402,
+      "latitude": 34.231746,
+      "district": "泉山区",
+      "source": [
+        {
+          "label": "国家文物局｜国家一级博物馆名录",
+          "url": "http://www.ncha.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "文博与重点文保",
+        "A级旅游景区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:folklore_museum",
+      "name": "徐州民俗博物馆(户部山古民居)",
+      "resource_type": "play",
+      "original_category": "博物馆",
+      "standard_category": "博物馆与展览",
+      "longitude": 117.1886,
+      "latitude": 34.2564,
+      "district": "云龙区",
+      "source": [
+        {
+          "label": "国家文物局｜全国重点文物保护单位与博物馆名录",
+          "url": "http://www.ncha.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "文博与重点文保",
+        "文旅部国家级旅游休闲街区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:likeran",
+      "name": "李可染艺术馆",
+      "resource_type": "play",
+      "original_category": "博物馆",
+      "standard_category": "博物馆与展览",
+      "longitude": 117.195268,
+      "latitude": 34.256524,
+      "district": "云龙区",
+      "source": [
+        {
+          "label": "国家文物局｜备案博物馆与纪念馆名录",
+          "url": "http://www.ncha.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "文博与重点文保"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:beidongshan",
+      "name": "北洞山汉墓陈列馆",
+      "resource_type": "play",
+      "original_category": "古迹",
+      "standard_category": "历史文化",
+      "longitude": 117.251164,
+      "latitude": 34.363627,
+      "district": "铜山区",
+      "source": [
+        {
+          "label": "国家文物局｜全国重点文物保护单位（汉楚王墓群）",
+          "url": "http://www.ncha.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "文博与重点文保"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:pizhou_museum",
+      "name": "邳州博物馆",
+      "resource_type": "play",
+      "original_category": "博物馆",
+      "standard_category": "博物馆与展览",
+      "longitude": 118.0125,
+      "latitude": 34.339049,
+      "district": "邳州市",
+      "source": [
+        {
+          "label": "国家文物局｜备案博物馆名录",
+          "url": "http://www.ncha.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "文博与重点文保",
+        "A级旅游景区"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:peixian_museum",
+      "name": "沛县博物馆",
+      "resource_type": "play",
+      "original_category": "博物馆",
+      "standard_category": "博物馆与展览",
+      "longitude": 116.9532,
+      "latitude": 34.7215,
+      "district": "沛县",
+      "source": [
+        {
+          "label": "国家文物局｜备案博物馆名录",
+          "url": "http://www.ncha.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "文博与重点文保"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:xinyi_museum",
+      "name": "新沂市博物馆",
+      "resource_type": "play",
+      "original_category": "博物馆",
+      "standard_category": "博物馆与展览",
+      "longitude": 118.214393,
+      "latitude": 34.361492,
+      "district": "新沂市",
+      "source": [
+        {
+          "label": "国家文物局｜备案博物馆名录",
+          "url": "http://www.ncha.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "文博与重点文保"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:fengxian_museum",
+      "name": "丰县博物馆",
+      "resource_type": "play",
+      "original_category": "博物馆",
+      "standard_category": "博物馆与展览",
+      "longitude": 116.595045,
+      "latitude": 34.698819,
+      "district": "丰县",
+      "source": [
+        {
+          "label": "国家文物局｜备案博物馆名录",
+          "url": "http://www.ncha.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "文博与重点文保"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:suining_museum",
+      "name": "睢宁县博物馆",
+      "resource_type": "play",
+      "original_category": "博物馆",
+      "standard_category": "博物馆与展览",
+      "longitude": 117.932746,
+      "latitude": 33.898125,
+      "district": "睢宁县",
+      "source": [
+        {
+          "label": "国家文物局｜备案博物馆名录",
+          "url": "http://www.ncha.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "文博与重点文保"
+      ],
+      "coordinate_precision": "poi",
+      "coordinate_origin": "wgs84_converted"
+    },
+    {
+      "id": "xz:laoguotai",
+      "name": "老锅台(金山路店)",
+      "resource_type": "food",
+      "original_category": "早餐小吃",
+      "standard_category": "小吃门店",
+      "longitude": 117.161664,
+      "latitude": 34.223459,
+      "district": "泉山区",
+      "source": [
+        {
+          "label": "江苏省商务厅｜江苏老字号名录（老锅台）",
+          "url": "https://doc.jiangsu.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "地方老字号"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:baizhentang",
+      "name": "百珍堂(矿山路店)",
+      "resource_type": "food",
+      "original_category": "烘焙甜品",
+      "standard_category": "饮品甜品门店",
+      "longitude": 117.13634,
+      "latitude": 34.252914,
+      "district": "泉山区",
+      "source": [
+        {
+          "label": "徐州市商务局｜徐州老字号名录（百珍堂）",
+          "url": "https://swj.xz.gov.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "地方老字号"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:sanzhenzhai_xz",
+      "name": "三珍斋(大同街店)",
+      "resource_type": "food",
+      "original_category": "早餐小吃",
+      "standard_category": "小吃门店",
+      "longitude": 117.193022,
+      "latitude": 34.262861,
+      "district": "鼓楼区",
+      "source": [
+        {
+          "label": "徐州老城传统老字号饮食资料",
+          "url": "https://www.dianping.com/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "地方老字号"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:fuyangcun",
+      "name": "伏羊村·徐州菜(太湖路店)",
+      "resource_type": "food",
+      "original_category": "羊肉馆",
+      "standard_category": "正餐门店",
+      "longitude": 117.273547,
+      "latitude": 34.214176,
+      "district": "云龙区",
+      "source": [
+        {
+          "label": "徐州非物质文化遗产｜徐州伏羊食俗代表性餐厅",
+          "url": "https://www.ihchina.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "非遗传统饮食"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:guzhenlaoshipu",
+      "name": "古镇老食铺·徐州非遗技艺餐厅(大学城店)",
+      "resource_type": "food",
+      "original_category": "地锅菜",
+      "standard_category": "正餐门店",
+      "longitude": 117.147823,
+      "latitude": 34.207943,
+      "district": "铜山区",
+      "source": [
+        {
+          "label": "徐州非物质文化遗产｜地锅菜等传统技艺餐饮资料",
+          "url": "https://www.ihchina.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "非遗传统饮食"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:fanshigourou",
+      "name": "沛县樊氏鼋汁狗肉老店",
+      "resource_type": "food",
+      "original_category": "徐州菜",
+      "standard_category": "正餐门店",
+      "longitude": 116.9475,
+      "latitude": 34.7168,
+      "district": "沛县",
+      "source": [
+        {
+          "label": "江苏省非物质文化遗产名录｜沛县鼋汁狗肉",
+          "url": "https://www.ihchina.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "非遗传统饮食",
+        "地方老字号"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
+    },
+    {
+      "id": "xz:yaowankunxiangti",
+      "name": "窑湾张记捆香蹄老铺",
+      "resource_type": "food",
+      "original_category": "街头小吃",
+      "standard_category": "小吃门店",
+      "longitude": 118.0721,
+      "latitude": 34.17635,
+      "district": "新沂市",
+      "source": [
+        {
+          "label": "徐州非物质文化遗产名录｜窑湾捆香蹄",
+          "url": "https://www.ihchina.cn/"
+        }
+      ],
+      "checked_at": "2026-12-17",
+      "amap_poi_id": null,
+      "data_sources": [
+        "非遗传统饮食"
+      ],
+      "coordinate_precision": "approx",
+      "coordinate_origin": "osm_address_converted"
     }
   ]
 }

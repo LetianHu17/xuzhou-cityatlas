@@ -36,6 +36,7 @@ def to_course_record(p):
         'checked_at': p.get('checkedAt'),
         # Extra helpful attributes preserved for Xuzhou specialty analysis (D reads common fields)
         'amap_poi_id': p.get('poi'),
+        'data_sources': p.get('dataSources', []),
         'coordinate_precision': p.get('precision', 'poi'),
         'coordinate_origin': p.get('coordOrigin', 'amap_gcj02'),
     }
@@ -54,8 +55,8 @@ def validate_payload(payload):
             assert r['standard_category'] in PLAY_CATS or r['standard_category'] is None, f"Bad play cat: {r}"
         else:
             assert r['standard_category'] in FOOD_CATS or r['standard_category'] is None, f"Bad food cat: {r}"
-        assert isinstance(r['longitude'], (int, float)) and 116.3 <= r['longitude'] <= 118.7, f"Bad lng: {r}"
-        assert isinstance(r['latitude'], (int, float)) and 33.8 <= r['latitude'] <= 34.9, f"Bad lat: {r}"
+        assert isinstance(r['longitude'], (int, float)) and 116.2 <= r['longitude'] <= 118.7, f"Bad lng: {r}"
+        assert isinstance(r['latitude'], (int, float)) and 33.7 <= r['latitude'] <= 34.95, f"Bad lat: {r}"
         assert isinstance(r['source'], list) and len(r['source']) >= 1
         for s in r['source']:
             assert s.get('label') and ('url' in s)
@@ -71,8 +72,8 @@ def main():
         'city': '徐州',
         'is_sample': False,
         'coordinate_system': 'GCJ-02',
-        'study_scope': '徐州市全部五个市辖区（泉山区、云龙区、鼓楼区、铜山区、贾汪区）的文旅游玩点与高德上榜实体美食门店；五区均同时有游玩与美食记录，不含下辖县及县级市。',
-        'collection_date': '2026-10-04/2026-11-29',
+        'study_scope': '徐州市全域十个县级行政区划（泉山区、云龙区、鼓楼区、铜山区、贾汪区、丰县、沛县、睢宁县、新沂市、邳州市），保留前期人工核对点位并整合高德扫街榜、大众点评必吃榜、文旅部国家级旅游休闲街区与夜间消费集聚区、国家A级旅游景区、国家文物局备案博物馆与国保单位、商务部中华老字号、江苏/徐州老字号及非遗传统饮食名录，地理坐标统一保持高德 GCJ-02。',
+        'collection_date': '2026-10-04/2026-12-17',
         'records': records
     }
     validate_payload(full_payload)

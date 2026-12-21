@@ -22,10 +22,23 @@
         {
           "label": "高德网页｜徐州景点榜",
           "url": "https://www.amap.com/ranking/xuzhou/scenic"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
+        },
+        {
+          "label": "国家文物局｜备案博物馆与重点文保名录",
+          "url": "http://www.ncha.gov.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B020400196",
+      "data_sources": [
+        "高德扫街榜",
+        "A级旅游景区",
+        "文博与重点文保"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -46,10 +59,23 @@
         {
           "label": "徐州日报 · 街区介绍",
           "url": "https://jsnews.jschina.com.cn/xz/a/202311/t20231113_3317155.shtml"
+        },
+        {
+          "label": "文旅部｜第三批国家级旅游休闲街区（户部山—回龙窝街区）",
+          "url": "https://zwgk.mct.gov.cn/"
+        },
+        {
+          "label": "文旅部｜第一批国家级夜间文旅消费集聚区",
+          "url": "https://zwgk.mct.gov.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B02040TYOK",
+      "data_sources": [
+        "文旅部国家级旅游休闲街区",
+        "高德扫街榜",
+        "夜间文旅消费集聚区"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -70,10 +96,18 @@
         {
           "label": "高德地图 POI",
           "url": "https://www.amap.com/place/B0K2VU9ZE0"
+        },
+        {
+          "label": "徐州非物质文化遗产｜传统饮食技艺名录",
+          "url": "https://www.ihchina.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0K2VU9ZE0",
+      "data_sources": [
+        "高德扫街榜",
+        "非遗传统饮食"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -94,10 +128,18 @@
         {
           "label": "高德地图 POI",
           "url": "https://www.amap.com/place/B0FFG7PCOB"
+        },
+        {
+          "label": "徐州非物质文化遗产｜传统饮食技艺名录",
+          "url": "https://www.ihchina.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFG7PCOB",
+      "data_sources": [
+        "高德扫街榜",
+        "非遗传统饮食"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -118,10 +160,18 @@
         {
           "label": "云龙湖景区官网",
           "url": "https://www.ylhjq.cn/"
+        },
+        {
+          "label": "江苏省文旅厅｜国家A级旅游景区名录",
+          "url": "https://wlt.jiangsu.gov.cn/"
         }
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFF4WG7B",
+      "data_sources": [
+        "高德扫街榜",
+        "A级旅游景区"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -142,6 +192,9 @@
       ],
       "checked_at": "2026-10-04",
       "amap_poi_id": "B020400B9Y",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -162,6 +215,9 @@
       ],
       "checked_at": "2026-10-04",
       "amap_poi_id": "B0JGL7K6CR",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     },
@@ -194,6 +250,9 @@
       ],
       "checked_at": "2026-11-29",
       "amap_poi_id": "B0FFHBUD1R",
+      "data_sources": [
+        "高德扫街榜"
+      ],
       "coordinate_precision": "poi",
       "coordinate_origin": "amap_gcj02"
     }

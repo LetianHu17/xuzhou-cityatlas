@@ -1,0 +1,34 @@
+figure.facecolor: FCFAF5
+figure.dpi: 140
+figure.figsize: 6.3, 4.15
+savefig.facecolor: FCFAF5
+savefig.dpi: 300
+savefig.bbox: tight
+savefig.pad_inches: 0.12
+font.family: sans-serif
+font.sans-serif: Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, DejaVu Sans
+font.size: 10
+text.color: 172B35
+axes.facecolor: FCFAF5
+axes.labelcolor: 50616A
+axes.titlesize: 15
+axes.titlelocation: left
+axes.titlepad: 10
+axes.titleweight: semibold
+axes.spines.top: False
+axes.spines.right: False
+axes.spines.left: False
+axes.edgecolor: AEBEC0
+axes.grid: True
+axes.grid.axis: x
+axes.axisbelow: True
+grid.color: DDE4E5
+grid.linewidth: 0.6
+xtick.color: 50616A
+ytick.color: 50616A
+xtick.labelsize: 9
+ytick.labelsize: 9
+ytick.major.size: 0
+legend.frameon: False
+legend.fontsize: 9
+svg.fonttype: path

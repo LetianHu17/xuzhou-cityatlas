@@ -31,6 +31,7 @@
 
       <nav class="tabs" aria-label="浏览方式">
         <button data-tab="places" class="active">探索地点 <span id="total"></span></button>
+        <button data-tab="timeline">文脉漫游</button>
         <button data-tab="planner">帮我规划</button>
         <button data-tab="routes">精选路线</button>
         <button data-tab="saved">我的足迹</button>
@@ -53,6 +54,7 @@
             <option value="all">全部区县</option>
           </select>
         </div>
+        <div id="sourceFilters" class="chips source-chips" aria-label="数据源筛选"></div>
         <div id="filters" class="chips" aria-label="主题与类别筛选"></div>
         <div id="savedFilters" class="chips" hidden>
           <button data-mark-filter="want" class="active">想去</button>
@@ -68,12 +70,13 @@
       <div id="list" class="list" aria-live="polite"></div>
 
       <footer class="side-footer">
-        徐州五区文旅与美食 <span>·</span> <span id="mapProvider">地图加载中…</span>
+        徐州全域文旅与美食 <span>·</span> <span id="mapProvider">地图加载中…</span>
       </footer>
     </aside>
 
     <main class="map-area" aria-label="徐州旅游地图">
       <div id="map"></div>
+      <div id="map3d" class="map3d" hidden aria-label="徐州宣纸青绿三维图"></div>
       <div class="map-top">
         <div class="map-label"><b>徐州</b><span id="context">城 市 探 索 地 图</span></div>
         <button id="reset" title="查看全部地点">⌖ <span>全城视野</span></button>
@@ -81,6 +84,8 @@
       <div class="map-side">
         <button id="zoomIn" aria-label="放大地图">＋</button>
         <button id="zoomOut" aria-label="缩小地图">−</button>
+        <button id="toggle3d" class="map-mode-btn" title="原地切换宣纸青绿三维沙盘" aria-label="切换三维沙盘视图">3D</button>
+        <button id="toggleNight" class="map-mode-btn" title="切换白昼画卷 / 墨黛夜游" aria-label="切换昼夜底图">夜</button>
       </div>
       <div class="legend" id="legend">
         <span><i style="--dot:#a6422c"></i>历史人文</span>
@@ -106,17 +111,20 @@
     <button id="closeAbout" class="close" aria-label="关闭地图说明">×</button>
     <span class="eyebrow">ABOUT THIS MAP</span>
     <h2>走遍五洲，难忘徐州。</h2>
-    <p>本图汇集徐州市泉山、云龙、鼓楼、铜山、贾汪五区的文旅景点与地道美食，支持游玩/美食视图切换、区县筛选、精选路线与一键行程规划。</p>
-    <p>点击任意地点可查看周边 1 km 美食或景点，并直接打开高德地图导航。“想去”和“去过”记录保存在当前浏览器中。</p>
+    <p>本图覆盖徐州市全部 10 个县级行政区划（五区、三县、两市）的文旅景点与地道美食，整合高德扫街榜、大众点评必吃榜、国家级旅游休闲街区与中华老字号，支持视图切换、区县与来源筛选及一键行程规划。</p>
+    <p>点击地图右侧 <b>3D</b> 按钮可在当前画面直接切换三维图，查看徐州山湖起伏、烟火热力蜂窝柱、1 km 景食三维光弧与两汉文脉漫游，且与左侧全部筛选及行程规划实时同步。“想去”和“去过”记录保存在当前浏览器中。</p>
     <div id="photoCredit"></div>
   </dialog>
 
   <div id="toast" role="status" hidden></div>
 
   <script src="vendor/leaflet.js"></script>
+  <script src="vendor/three.min.js"></script>
   <script src="runtime-config.js"></script>
   <script src="data.js"></script>
+  <script src="data/xuzhou_3d_geo.js"></script>
   <script src="planner.js"></script>
+  <script src="sandtable-engine.js"></script>
   <script src="app.js"></script>
   <script src="planner-ui.js"></script>
 </body>
