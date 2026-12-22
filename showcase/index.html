@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbfbfa">
+  <title>三城图谱 · 南京、杭州与徐州</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600&display=swap"></noscript>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141413'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='30' fill='%23fbfbfa' font-family='serif'%3E三%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="showcase.css">
+</head>
+<body>
+  <!-- Quiet Editorial Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brandHome" type="button" aria-label="返回总览">
+        <b>三城图谱</b>
+      </button>
+
+      <nav class="topnav" id="topNav" role="tablist" aria-label="子界面菜单">
+        <button role="tab" data-section="overview" class="active" aria-selected="true">总览</button>
+        <button role="tab" data-section="nanjing" aria-selected="false">南京<sup>9</sup></button>
+        <button role="tab" data-section="hangzhou" aria-selected="false">杭州<sup>10</sup></button>
+        <button role="tab" data-section="xuzhou" aria-selected="false">徐州<sup>10</sup></button>
+        <button role="tab" data-section="compare" aria-selected="false">横向比较<sup>5</sup></button>
+      </nav>
+
+      <div class="top-tools">
+        <button id="btnCompare" class="text-tool" type="button">双图对比<sup id="compareBadge">2</sup></button>
+        <span class="tool-sep" aria-hidden="true">/</span>
+        <button id="btnLayout" class="text-tool" type="button">单列</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Monograph Canvas -->
+  <main class="container" id="mainView">
+    <section id="sectionHead"></section>
+    <section class="toolbar" id="toolbar" hidden>
+      <div class="sub-tabs" id="subChips" role="group" aria-label="图组筛选"></div>
+      <label class="search-line">
+        <input id="searchInput" type="search" placeholder="检索图名" autocomplete="off" aria-label="检索图名">
+      </label>
+    </section>
+    <section id="contentArea"></section>
+  </main>
+
+  <!-- Colophon Footer -->
+  <footer class="colophon">
+    <div class="colophon-inner">
+      <span class="colophon-course">可视化技术与应用服务 · 课程作业</span>
+      <div class="colophon-names">
+        <span>南京 · 闫石</span>
+        <span>杭州 · 凌睿</span>
+        <span>徐州 · 胡乐天</span>
+        <span>横向比较 · 何钱堃</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- High-Res Lightbox -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="图幅详览">
+    <div class="lb-bar">
+      <div class="lb-title">
+        <span class="lb-city" id="lbCity"></span>
+        <strong id="lbName"></strong>
+        <span class="lb-author" id="lbAuthor"></span>
+        <small id="lbCounter"></small>
+      </div>
+      <div class="lb-actions">
+        <button id="lbZoomOut" type="button" title="缩小">−</button>
+        <span id="lbZoomVal" class="lb-zoom-val">100%</span>
+        <button id="lbZoomIn" type="button" title="放大">＋</button>
+        <button id="lbZoomReset" type="button">适应</button>
+        <button id="lbAddCompare" type="button">对比</button>
+        <a id="lbSvgLink" class="lb-link" href="#" target="_blank" rel="noopener" hidden>SVG</a>
+        <a id="lbPngLink" class="lb-link" href="#" download>PNG</a>
+        <button id="lbFullscreen" type="button">全屏</button>
+        <button id="lbClose" class="lb-close" type="button" aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <button id="lbPrev" class="lb-arrow prev" type="button" aria-label="上一幅">‹</button>
+      <div class="lb-canvas" id="lbCanvas">
+        <img id="lbImg" alt="">
+      </div>
+      <button id="lbNext" class="lb-arrow next" type="button" aria-label="下一幅">›</button>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Comparison -->
+  <div id="compareModal" class="compare-modal" hidden role="dialog" aria-modal="true" aria-label="双图同屏对比">
+    <div class="cmp-bar">
+      <strong>双图对照</strong>
+      <div class="cmp-controls">
+        <button id="cmpSwap" type="button">互换</button>
+        <button id="cmpClose" class="cmp-close" type="button" aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="cmp-grid">
+      <div class="cmp-pane">
+        <div class="cmp-pick">
+          <span>甲</span>
+          <select id="cmpSelectA" aria-label="选择左图"></select>
+        </div>
+        <div class="cmp-view" id="cmpViewA"></div>
+      </div>
+      <div class="cmp-pane">
+        <div class="cmp-pick">
+          <span>乙</span>
+          <select id="cmpSelectB" aria-label="选择右图"></select>
+        </div>
+        <div class="cmp-view" id="cmpViewB"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="showcase.js"></script>
+</body>
+</html>
