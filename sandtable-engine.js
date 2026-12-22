@@ -2,10 +2,15 @@
 'use strict';
 
 /**
- * Xuzhou3DAtlas — Embedded Xuan-Paper & Mineral-Green 3D Cartographic Engine
- * Matches Xuzhou City Atlas main palette:
- *   Paper #faf8f3 / Ink #292e2a / Han Vermilion #a6422c /
- *   Lake-Mountain Jade #38796a / Street Amber #bd7c22 / Food Terracotta #c65d2f
+ * Xuzhou3DAtlas — High-Detail Xuan-Paper & Mineral-Green 3D Architectural Sand Table
+ * Features:
+ * - Soft directional sunlight shadows (desktop) & 60fps mobile lightweight path
+ * - Multi-typology instanced buildings: CBD towers w/ crowns, urban slabs w/ penthouses,
+ *   and genuine pitched-roof traditional courtyards (Hubushan / Huilongwo / Yaowan)
+ * - 8 sculpted multi-part Xuzhou hero landmarks (Suning Tower, Ximatai, Huanglou,
+ *   Xuzhou Museum, Huaihai Monument, Yunlong Concert Hall + Yudai Bridge, Han Que Gates, Baolian Temple)
+ * - 2,239 miniature hillside & parkland evergreen trees + lake islands + urban parklands
+ * - Full multi-touch gestures: 1-finger pan, 2-finger pinch zoom + twist orbit + tilt pitch
  */
 window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {}) {
   if (!window.THREE || !window.ATLAS || !window.XZ_3D_GEO) {
@@ -16,13 +21,12 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
   const ALL_PLACES = window.ATLAS.places;
   const PLACE_MAP = new Map(ALL_PLACES.map(p => [p.id, p]));
   const REF = GEO.ref;
+  const isSmallScreen = () => window.innerWidth <= 760;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const onSelectPlace = options.onSelectPlace || (() => {});
   const onSelectEra = options.onSelectEra || (() => {});
-  const onExit3D = options.onExit3D || (() => {});
 
-  // Geographic GCJ-02 -> 3D World Space (km, Y-up, North = -Z, East = +X)
   function llToWorld(lat, lng) {
     return { x: (lng - REF.lng) * REF.kmLng, z: -(lat - REF.lat) * REF.kmLat };
   }
@@ -31,7 +35,7 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     return Math.hypot((a.lng - b.lng) * REF.kmLng, (a.lat - b.lat) * REF.kmLat);
   }
 
-  // Fast water polygon masking so Yunlong Lake / Dalong Lake / Luoma Lake sit crystal-flat
+  // Water polygon masking so lakes sit crystal-flat (except lake islands!)
   const WATER_BOUNDS = GEO.waterPolys.map(poly => {
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     for (let i = 0; i < poly.length; i++) {
@@ -49,8 +53,7 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
       const poly = wb.poly;
       let inside = false;
       for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-        const xi = poly[i][0], yi = poly[i][1];
-        const xj = poly[j][0], yj = poly[j][1];
+        const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
         if (((yi > gy) !== (yj > gy)) && (gx < (xj - xi) * (gy - yi) / (yj - yi + 1e-9) + xi)) {
           inside = !inside;
         }
@@ -69,8 +72,8 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
       const dx = gx - pk.x, dy = gy - pk.y;
       const d2 = (dx * dx + dy * dy) / (pk.s * pk.s);
       if (d2 < 7.5) {
-        const ridge = 1 + 0.14 * Math.sin(gx * 4.2 + gy * 2.7) * Math.cos(gy * 3.8 - gx * 1.9)
-                        + 0.07 * Math.sin(gx * 8.5 - gy * 6.3);
+        const ridge = 1 + 0.15 * Math.sin(gx * 4.4 + gy * 2.8) * Math.cos(gy * 3.9 - gx * 2.1)
+                        + 0.08 * Math.sin(gx * 9.2 - gy * 6.8);
         e += pk.h * Math.exp(-d2 * 1.05) * ridge;
       }
     }
@@ -84,7 +87,6 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     p._elevKm = sampleElevMeters(w.x, w.z) * 0.001;
   });
 
-  // Palette strictly synchronized with main map (style.css & app.js)
   const PAL = {
     paper: { history: '#a6422c', nature: '#38796a', street: '#bd7c22', food: '#c65d2f', play: '#286493', seal: '#a6422c' },
     ink:   { history: '#dc6b52', nature: '#5eb09c', street: '#e0a244', food: '#e8824d', play: '#5aa8d0', seal: '#d4654b' }
@@ -92,11 +94,11 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
 
   const XUZHOU_PRESETS = [
     { id: 'all',     label: '全域十县', cam: { x: 8, z: -2, dist: 86, yaw: 0.04, pitch: 0.90 } },
-    { id: 'core',    label: '主城画卷', cam: { x: 0.3, z: 0.9, dist: 12.2, yaw: -0.16, pitch: 0.66 } },
-    { id: 'yunlong', label: '一城青山半城湖', cam: { x: -2.1, z: 2.3, dist: 6.2, yaw: -0.45, pitch: 0.56 } },
-    { id: 'hubu',    label: '户部山·回龙窝', cam: { x: 0.1, z: -0.1, dist: 3.0, yaw: 0.34, pitch: 0.56 } },
-    { id: 'han',     label: '两汉三绝', cam: { x: 1.8, z: 1.3, dist: 5.8, yaw: -0.26, pitch: 0.60 } },
-    { id: 'yaowan',  label: '大运河窑湾', cam: { x: 81.8, z: 9.2, dist: 15.0, yaw: -0.24, pitch: 0.64 } }
+    { id: 'core',    label: '主城画卷', cam: { x: 0.3, z: 0.9, dist: 11.4, yaw: -0.16, pitch: 0.64 } },
+    { id: 'yunlong', label: '一城青山半城湖', cam: { x: -2.0, z: 2.2, dist: 5.8, yaw: -0.45, pitch: 0.54 } },
+    { id: 'hubu',    label: '户部山·回龙窝', cam: { x: 0.1, z: -0.15, dist: 2.6, yaw: 0.34, pitch: 0.52 } },
+    { id: 'han',     label: '两汉三绝', cam: { x: 1.8, z: 1.3, dist: 5.5, yaw: -0.26, pitch: 0.58 } },
+    { id: 'yaowan',  label: '大运河窑湾', cam: { x: 81.8, z: 9.2, dist: 14.5, yaw: -0.24, pitch: 0.62 } }
   ];
 
   const ERAS = options.eras || [];
@@ -105,7 +107,6 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     'xima', 'pengcheng', 'dalonghu', 'pananhu', 'yaowan', 'liubang_hometown', 'peixian_hancheng', 'lvliangshan'
   ]);
 
-  // Build embedded DOM inside #map3d container
   container.innerHTML = `
     <canvas class="xz3d-view" aria-label="徐州宣纸青绿三维立体画卷"></canvas>
     <canvas class="xz3d-marks" aria-label="徐州三维地点标注"></canvas>
@@ -149,13 +150,12 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
   const tipEl = container.querySelector('.xz3d-tip');
   const compassSvg = container.querySelector('.xz3d-compass');
 
-  // Internal state synced with main map
   const st = {
     active: false,
-    mode: 'atlas',         // 'atlas' | 'hex' | 'link' | 'era'
+    mode: 'atlas',
     night: false,
     exag: 3.0,
-    viewFilter: 'all',     // 'all' | 'play' | 'food'
+    viewFilter: 'all',
     items: ALL_PLACES,
     selectedId: null,
     selectedHexKey: null,
@@ -168,8 +168,7 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     presetId: 'core'
   };
 
-  // Camera state
-  const camCur = { x: 0.3, z: 0.9, dist: 12.2, yaw: -0.16, pitch: 0.66 };
+  const camCur = { x: 0.3, z: 0.9, dist: 11.4, yaw: -0.16, pitch: 0.64 };
   const camDst = { ...camCur };
   let flyAnim = null;
 
@@ -189,35 +188,54 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     Object.assign(camDst, flyAnim.to);
   }
 
-  // ===== Three.js Scene =====
+  // ===== Three.js Renderer with Soft Architectural Shadows (Desktop) =====
+  const enableShadows = !isSmallScreen();
   const renderer = new THREE.WebGLRenderer({ canvas: viewCanvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmallScreen() ? 1.75 : 2));
+  renderer.shadowMap.enabled = enableShadows;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(44, 1, 0.08, 450);
+  const camera = new THREE.PerspectiveCamera(44, 1, 0.06, 460);
 
-  const hemiLight = new THREE.HemisphereLight(0xfffdf8, 0xcbc6b8, 1.05);
+  const hemiLight = new THREE.HemisphereLight(0xfffcf5, 0xc4bfb0, 0.64);
   scene.add(hemiLight);
-  const dirLight = new THREE.DirectionalLight(0xfff9ed, 1.08);
-  dirLight.position.set(45, 75, 35);
+
+  const dirLight = new THREE.DirectionalLight(0xfff6e5, 0.62);
+  dirLight.position.set(16, 28, 12);
+  if (enableShadows) {
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 2048;
+    dirLight.shadow.mapSize.height = 2048;
+    dirLight.shadow.camera.near = 2;
+    dirLight.shadow.camera.far = 75;
+    dirLight.shadow.camera.left = -16;
+    dirLight.shadow.camera.right = 16;
+    dirLight.shadow.camera.top = 16;
+    dirLight.shadow.camera.bottom = -16;
+    dirLight.shadow.bias = -0.0006;
+  }
   scene.add(dirLight);
-  const rimLight = new THREE.DirectionalLight(0xb2cfc6, 0.24);
-  rimLight.position.set(-55, 40, -45);
+
+  const rimLight = new THREE.DirectionalLight(0x9ec0b4, 0.16);
+  rimLight.position.set(-45, 32, -38);
   scene.add(rimLight);
 
   const terrainGroup = new THREE.Group();
   const waterGroup = new THREE.Group();
+  const greenGroup = new THREE.Group();
   const roadsGroup = new THREE.Group();
   const buildingsGroup = new THREE.Group();
+  const treesGroup = new THREE.Group();
   const landmarkGroup = new THREE.Group();
   const districtsGroup = new THREE.Group();
   const hexGroup = new THREE.Group();
   const linkGroup = new THREE.Group();
   const routeGroup = new THREE.Group();
 
-  scene.add(terrainGroup, waterGroup, roadsGroup, buildingsGroup, landmarkGroup, districtsGroup, hexGroup, linkGroup, routeGroup);
+  scene.add(terrainGroup, waterGroup, greenGroup, roadsGroup, buildingsGroup, treesGroup, landmarkGroup, districtsGroup, hexGroup, linkGroup, routeGroup);
 
-  // 1. Terrain + Mineral-Jade Contours
+  // ===== 1. High-Resolution Sculpted Terrain + Mineral-Jade Contours =====
   const terrainMats = [];
   let contourMat = null;
 
@@ -244,17 +262,20 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
       polygonOffsetUnits: 1
     });
     terrainMats.push({ geom, mat });
-    return new THREE.Mesh(geom, mat);
+    const mesh = new THREE.Mesh(geom, mat);
+    mesh.receiveShadow = enableShadows;
+    return mesh;
   }
+
   terrainGroup.add(
-    buildTerrainMesh(230, 175, 108, 86, 8, -4, -0.025),
-    buildTerrainMesh(58, 46, 164, 136, 6, -1, 0.0)
+    buildTerrainMesh(230, 175, 110, 88, 8, -4, -0.025),
+    buildTerrainMesh(56, 44, isSmallScreen() ? 140 : 210, isSmallScreen() ? 115 : 170, 5.5, -1, 0.0)
   );
 
-  // Marching-squares topographic contours
+  // Crisp topographic contour lines
   (() => {
     const verts = [];
-    const levels = [22, 45, 70, 95, 125, 160, 200, 245, 300];
+    const levels = [20, 42, 66, 92, 122, 156, 196, 240, 295];
     function trace(x0, x1, z0, z1, nx, nz) {
       const dx = (x1 - x0) / nx, dz = (z1 - z0) / nz;
       const grid = new Float32Array((nx + 1) * (nz + 1));
@@ -264,7 +285,7 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
       }
       const stride = nx + 1;
       for (let li = 0; li < levels.length; li++) {
-        const lv = levels[li], y = lv * 0.001 + 0.006;
+        const lv = levels[li], y = lv * 0.001 + 0.0055;
         for (let j = 0; j < nz; j++) {
           for (let i = 0; i < nx; i++) {
             const e00 = grid[j * stride + i], e10 = grid[j * stride + i + 1];
@@ -284,11 +305,11 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
         }
       }
     }
-    trace(-14, 38, -26, 16, 145, 118);
+    trace(-14, 38, -26, 16, 155, 125);
     trace(60, 118, -36, 18, 60, 56);
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
-    contourMat = new THREE.LineBasicMaterial({ color: 0x2c6153, transparent: true, opacity: 0.34 });
+    contourMat = new THREE.LineBasicMaterial({ color: 0x245649, transparent: true, opacity: 0.40 });
     terrainGroup.add(new THREE.LineSegments(g, contourMat));
   })();
 
@@ -311,10 +332,10 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
       col.needsUpdate = true;
     });
     contourMat.color.setHex(isInk ? 0x6db8a0 : 0x245649);
-    contourMat.opacity = isInk ? 0.36 : 0.42;
+    contourMat.opacity = isInk ? 0.36 : 0.40;
   }
 
-  // 2. Ribbon geometry helper
+  // ===== 2. Ribbon Helper =====
   function buildRibbon(polylines, widthKm, yH) {
     const pos = [], half = widthKm * 0.5;
     for (let p = 0; p < polylines.length; p++) {
@@ -341,41 +362,57 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     return g;
   }
 
-  // 3. Waterbodies & Rivers
-  const lakeFillMat = new THREE.MeshBasicMaterial({ color: 0x7eb6c8, transparent: true, opacity: 0.92, side: THREE.DoubleSide });
+  // ===== 3. Waterbodies (Specular Sunlit Sheen) + Lake Islands + Urban Parklands =====
+  const lakeFillMat = new THREE.MeshPhongMaterial({
+    color: 0x7cb5c8, specular: 0xdff2f8, shininess: 46,
+    transparent: true, opacity: 0.94, side: THREE.DoubleSide
+  });
   const lakeEdgeMat = new THREE.LineBasicMaterial({ color: 0x286493, transparent: true, opacity: 0.85 });
-  const riverMat = new THREE.MeshBasicMaterial({ color: 0x7ab2c4, transparent: true, opacity: 0.88, side: THREE.DoubleSide });
-  const riverGlowMat = new THREE.LineBasicMaterial({ color: 0x286493, transparent: true, opacity: 0.70 });
+  const riverMat = new THREE.MeshPhongMaterial({
+    color: 0x78b1c4, specular: 0xd8eff5, shininess: 35,
+    transparent: true, opacity: 0.90, side: THREE.DoubleSide
+  });
+  const riverGlowMat = new THREE.LineBasicMaterial({ color: 0x286493, transparent: true, opacity: 0.68 });
+  const parkFillMat = new THREE.MeshLambertMaterial({ color: 0xb7d1bc, transparent: true, opacity: 0.88, side: THREE.DoubleSide });
+  const parkEdgeMat = new THREE.LineBasicMaterial({ color: 0x5c8f7b, transparent: true, opacity: 0.55 });
 
-  GEO.waterPolys.forEach(poly => {
+  function addFlatPoly(poly, fillMat, edgeMat, yFill, yEdge, targetGroup) {
     if (poly.length < 4) return;
     const shape = new THREE.Shape();
     poly.forEach((pt, i) => i === 0 ? shape.moveTo(pt[0], pt[1]) : shape.lineTo(pt[0], pt[1]));
     const sg = new THREE.ShapeGeometry(shape);
     sg.rotateX(-Math.PI / 2);
-    const m = new THREE.Mesh(sg, lakeFillMat);
-    m.position.y = 0.018;
-    waterGroup.add(m);
-    const ep = poly.map(pt => new THREE.Vector3(pt[0], 0.024, -pt[1]));
-    waterGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ep), lakeEdgeMat));
-  });
+    const m = new THREE.Mesh(sg, fillMat);
+    m.position.y = yFill;
+    m.receiveShadow = enableShadows;
+    targetGroup.add(m);
+    if (edgeMat) {
+      const ep = poly.map(pt => new THREE.Vector3(pt[0], yEdge, -pt[1]));
+      targetGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ep), edgeMat));
+    }
+  }
+
+  GEO.waterPolys.forEach(poly => addFlatPoly(poly, lakeFillMat, lakeEdgeMat, 0.017, 0.023, waterGroup));
   waterGroup.add(new THREE.Mesh(buildRibbon(GEO.rivers, 0.115, 0.019), riverMat));
   GEO.rivers.forEach(line => {
-    const pts = line.map(pt => new THREE.Vector3(pt[0], 0.025, -pt[1]));
-    waterGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), riverGlowMat));
+    waterGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(line.map(pt => new THREE.Vector3(pt[0], 0.025, -pt[1]))), riverGlowMat));
   });
 
-  // 4. Roads
+  // Lush green lake islands & urban parklands
+  (GEO.islands || []).forEach(poly => addFlatPoly(poly, parkFillMat, parkEdgeMat, 0.025, 0.028, greenGroup));
+  (GEO.parks || []).forEach(poly => addFlatPoly(poly, parkFillMat, parkEdgeMat, 0.016, 0.020, greenGroup));
+
+  // ===== 4. Roads (Amber Arterials + Subtle Road Curb Halo + Street Grid) =====
   const majorRoadMat = new THREE.MeshBasicMaterial({ color: 0xc68b33, transparent: true, opacity: 0.86, side: THREE.DoubleSide });
-  const majorRoadGlowMat = new THREE.MeshBasicMaterial({ color: 0xebd7b0, transparent: true, opacity: 0.30, side: THREE.DoubleSide });
-  const minorRoadMat = new THREE.LineBasicMaterial({ color: 0xcbc5b7, transparent: true, opacity: 0.48 });
-  roadsGroup.add(new THREE.Mesh(buildRibbon(GEO.roadsMajor, 0.036, 0.030), majorRoadMat));
-  roadsGroup.add(new THREE.Mesh(buildRibbon(GEO.roadsMajor, 0.078, 0.027), majorRoadGlowMat));
+  const majorRoadGlowMat = new THREE.MeshBasicMaterial({ color: 0xe9d8b5, transparent: true, opacity: 0.36, side: THREE.DoubleSide });
+  const minorRoadMat = new THREE.LineBasicMaterial({ color: 0xcbc5b7, transparent: true, opacity: 0.50 });
+  roadsGroup.add(new THREE.Mesh(buildRibbon(GEO.roadsMajor, 0.034, 0.030), majorRoadMat));
+  roadsGroup.add(new THREE.Mesh(buildRibbon(GEO.roadsMajor, 0.072, 0.027), majorRoadGlowMat));
   GEO.roadsMinor.forEach(line => {
     roadsGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(line.map(pt => new THREE.Vector3(pt[0], 0.022, -pt[1]))), minorRoadMat));
   });
 
-  // 5. 10-District Boundaries
+  // ===== 5. Official 10-District Boundaries =====
   const districtLineMat = new THREE.LineBasicMaterial({ color: 0x998e7c, transparent: true, opacity: 0.62 });
   GEO.districts.forEach(d => {
     d.rings.forEach(ring => {
@@ -383,61 +420,236 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     });
   });
 
-  // 6. 3D Urban Buildings (Sunlit Xuan-Paper / Alabaster + Terracotta Heritage Blocks)
-  function makeFacadeTex(isInk) {
+  // ===== 6. High-Craft Multi-Typology Architectural Buildings (4 InstancedMesh Layers!) =====
+  function makeFacadeTex(isInk, kind) {
     const c = document.createElement('canvas');
-    c.width = 128; c.height = 256;
+    c.width = 256; c.height = 512;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = isInk ? '#232a26' : '#e6e0d2';
-    ctx.fillRect(0, 0, 128, 256);
-    const cols = 8, rows = 20, cw = 128 / cols, rh = 256 / rows;
-    let seed = isInk ? 1731 : 8821;
-    const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-    for (let r = 1; r < rows - 1; r++) {
-      for (let col = 0; col < cols; col++) {
-        const v = rand();
-        if (isInk) ctx.fillStyle = v > 0.87 ? '#f5cb7d' : v > 0.72 ? '#f2dfc0' : v > 0.5 ? '#474c45' : '#181d1a';
-        else ctx.fillStyle = v > 0.35 ? '#9ea7a1' : '#c6c5bc';
-        ctx.fillRect(col * cw + 2.5, r * rh + 2.5, cw - 5, rh - 5);
+    if (kind === 'tower') {
+      ctx.fillStyle = isInk ? '#202928' : '#d8dde0';
+      ctx.fillRect(0, 0, 256, 512);
+      const cols = 10, rows = 28, cw = 256 / cols, rh = 512 / rows;
+      let s = isInk ? 3191 : 9011;
+      const rand = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+      for (let r = 1; r < rows - 1; r++) {
+        // Horizontal architectural floor spandrel band
+        ctx.fillStyle = isInk ? '#171d1b' : '#eef1f2';
+        ctx.fillRect(0, r * rh, 256, 2.5);
+        for (let col = 0; col < cols; col++) {
+          const v = rand();
+          if (isInk) ctx.fillStyle = v > 0.80 ? '#f6d48a' : v > 0.60 ? '#dce5de' : '#263130';
+          else ctx.fillStyle = v > 0.45 ? '#8aa6b8' : '#a7bcc9';
+          ctx.fillRect(col * cw + 3, r * rh + 4, cw - 6, rh - 6);
+        }
+      }
+    } else if (kind === 'courtyard') {
+      // Cream white-plaster wall with dark timber lintels & warm carved lattice windows
+      ctx.fillStyle = isInk ? '#302b26' : '#f2ece0';
+      ctx.fillRect(0, 0, 256, 512);
+      ctx.fillStyle = isInk ? '#4a3d33' : '#b7a896';
+      ctx.fillRect(0, 440, 256, 72); // stone plinth base
+      const cols = 6, rows = 8, cw = 256 / cols, rh = 420 / rows;
+      for (let r = 1; r < rows; r++) {
+        for (let col = 0; col < cols; col++) {
+          ctx.fillStyle = isInk ? ((r + col) % 3 === 0 ? '#f0be6e' : '#241e1a') : '#6e5c4d';
+          ctx.fillRect(col * cw + 10, r * rh + 12, cw - 20, rh - 24);
+        }
+      }
+    } else {
+      // Mid-rise urban slab: warm Xuan-paper limestone with recessed dark-jade/slate window bays
+      ctx.fillStyle = isInk ? '#252c28' : '#eae4d7';
+      ctx.fillRect(0, 0, 256, 512);
+      const cols = 8, rows = 20, cw = 256 / cols, rh = 512 / rows;
+      let s = isInk ? 1731 : 8821;
+      const rand = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+      for (let r = 1; r < rows - 1; r++) {
+        for (let col = 0; col < cols; col++) {
+          const v = rand();
+          if (isInk) ctx.fillStyle = v > 0.85 ? '#f5cb7d' : v > 0.70 ? '#efe0c6' : v > 0.48 ? '#454b44' : '#191f1c';
+          else ctx.fillStyle = v > 0.35 ? '#96a19b' : '#c2c0b6';
+          ctx.fillRect(col * cw + 4, r * rh + 5, cw - 8, rh - 9);
+        }
       }
     }
     const tex = new THREE.CanvasTexture(c);
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
     return tex;
   }
-  const inkBldTex = makeFacadeTex(true);
-  const paperBldTex = makeFacadeTex(false);
-  const bldSideMat = new THREE.MeshLambertMaterial({ map: paperBldTex, color: 0xffffff });
-  const bldRoofMat = new THREE.MeshLambertMaterial({ color: 0xdbd5c8 });
 
-  const bldCount = GEO.buildings.length;
-  const bldGeom = new THREE.BoxGeometry(1, 1, 1);
-  bldGeom.translate(0, 0.5, 0);
-  const bldMesh = new THREE.InstancedMesh(bldGeom, [bldSideMat, bldSideMat, bldRoofMat, bldRoofMat, bldSideMat, bldSideMat], bldCount);
+  // Build custom pitched gabled-roof prism geometry (unit base 1x1, ridge along X, height 1 from y=0..1)
+  function makeGableRoofGeom() {
+    const s = new THREE.Shape();
+    s.moveTo(-0.56, 0);
+    s.lineTo(0.56, 0);
+    s.lineTo(0, 1.0);
+    s.closePath();
+    const g = new THREE.ExtrudeGeometry(s, { depth: 1.10, bevelEnabled: false });
+    g.translate(0, 0, -0.55);
+    g.rotateY(Math.PI / 2); // ridge aligned along X
+    g.computeVertexNormals();
+    return g;
+  }
+
+  const texSlabPaper = makeFacadeTex(false, 'slab');
+  const texSlabInk   = makeFacadeTex(true, 'slab');
+  const texTwrPaper  = makeFacadeTex(false, 'tower');
+  const texTwrInk    = makeFacadeTex(true, 'tower');
+  const texCtyPaper  = makeFacadeTex(false, 'courtyard');
+  const texCtyInk    = makeFacadeTex(true, 'courtyard');
+
+  const slabSideMat  = new THREE.MeshLambertMaterial({ map: texSlabPaper });
+  const slabRoofMat  = new THREE.MeshLambertMaterial({ color: 0xdad3c5 });
+  const pentMat      = new THREE.MeshLambertMaterial({ color: 0xc8c0b1 });
+  const twrSideMat   = new THREE.MeshLambertMaterial({ map: texTwrPaper });
+  const twrRoofMat   = new THREE.MeshLambertMaterial({ color: 0xcbd6dc });
+  const twrCrownMat  = new THREE.MeshLambertMaterial({ color: 0x9ebbc9 });
+  const ctyWallMat   = new THREE.MeshLambertMaterial({ map: texCtyPaper });
+  const ctyRoofMat   = new THREE.MeshLambertMaterial({ color: 0x676d6a }); // Pengcheng grey-slate Ming/Qing tile!
+
+  const slabList = [], towerList = [], courtyardList = [];
+  GEO.buildings.forEach(b => {
+    const bt = b.length >= 7 ? b[6] : 0;
+    if (bt === 1) towerList.push(b);
+    else if (bt === 2) courtyardList.push(b);
+    else slabList.push(b);
+  });
+
+  const unitBox = new THREE.BoxGeometry(1, 1, 1);
+  unitBox.translate(0, 0.5, 0);
+  const gableGeom = makeGableRoofGeom();
+
+  const slabMesh = new THREE.InstancedMesh(unitBox, [slabSideMat, slabSideMat, slabRoofMat, slabRoofMat, slabSideMat, slabSideMat], Math.max(1, slabList.length));
+  const pentMesh = new THREE.InstancedMesh(unitBox, pentMat, Math.max(1, slabList.length));
+  const twrMesh  = new THREE.InstancedMesh(unitBox, [twrSideMat, twrSideMat, twrRoofMat, twrRoofMat, twrSideMat, twrSideMat], Math.max(1, towerList.length));
+  const crwnMesh = new THREE.InstancedMesh(unitBox, twrCrownMat, Math.max(1, towerList.length));
+  const ctyWMesh = new THREE.InstancedMesh(unitBox, ctyWallMat, Math.max(1, courtyardList.length));
+  const ctyRMesh = new THREE.InstancedMesh(gableGeom, ctyRoofMat, Math.max(1, courtyardList.length));
+
+  [slabMesh, twrMesh, ctyWMesh, ctyRMesh].forEach(m => {
+    m.castShadow = enableShadows;
+    m.receiveShadow = enableShadows;
+  });
+  buildingsGroup.add(slabMesh, pentMesh, twrMesh, crwnMesh, ctyWMesh, ctyRMesh);
+
+  // ===== 7. Miniature Hillside & Parkland Evergreen Trees (2,239 Trees in 2 GPU Calls!) =====
+  const treeList = GEO.trees || [];
+  const coneLowerG = new THREE.ConeGeometry(0.036, 0.085, 6);
+  coneLowerG.translate(0, 0.042, 0);
+  const coneUpperG = new THREE.ConeGeometry(0.024, 0.068, 6);
+  coneUpperG.translate(0, 0.082, 0);
+  const treeLowMat = new THREE.MeshLambertMaterial({ color: 0x3b7666 });
+  const treeTopMat = new THREE.MeshLambertMaterial({ color: 0x569682 });
+
+  const treeLowMesh = new THREE.InstancedMesh(coneLowerG, treeLowMat, Math.max(1, treeList.length));
+  const treeTopMesh = new THREE.InstancedMesh(coneUpperG, treeTopMat, Math.max(1, treeList.length));
+  treeLowMesh.castShadow = enableShadows;
+  treesGroup.add(treeLowMesh, treeTopMesh);
+
   const dummy = new THREE.Object3D();
   const tmpCol = new THREE.Color();
 
-  function populateBuildings(isInk) {
-    const bldScale = 0.75 + st.exag * 0.55;
-    for (let i = 0; i < bldCount; i++) {
-      const [gx, gy, w, d, hM, rot] = GEO.buildings[i];
+  function populateBuildingsAndTrees(isInk) {
+    const bldScale = 0.72 + st.exag * 0.54;
+
+    // Urban slabs + rooftop mechanical penthouses
+    for (let i = 0; i < slabList.length; i++) {
+      const [gx, gy, w, d, hM, rot] = slabList[i];
       const p = geoToWorld(gx, gy);
       const baseY = sampleElevMeters(p.x, p.z) * 0.001 * st.exag;
+      const hKm = hM * 0.001 * bldScale;
       dummy.position.set(p.x, baseY, p.z);
       dummy.rotation.set(0, rot, 0);
-      dummy.scale.set(w, hM * 0.001 * bldScale, d);
+      dummy.scale.set(w, hKm, d);
       dummy.updateMatrix();
-      bldMesh.setMatrixAt(i, dummy.matrix);
-      if (isInk) tmpCol.setHex(hM > 140 ? 0xf2cfa0 : hM > 70 ? 0x9ea8a0 : hM < 18 ? 0xb8967c : 0x7c867f);
-      else tmpCol.setHex(hM > 140 ? 0xd6d2c8 : hM > 70 ? 0xe2ddd2 : hM < 18 ? 0xdcc2b0 : 0xebe6db);
-      bldMesh.setColorAt(i, tmpCol);
-    }
-    bldMesh.instanceMatrix.needsUpdate = true;
-    if (bldMesh.instanceColor) bldMesh.instanceColor.needsUpdate = true;
-  }
-  buildingsGroup.add(bldMesh);
+      slabMesh.setMatrixAt(i, dummy.matrix);
+      tmpCol.setHex(isInk ? (hM > 40 ? 0x9aa49c : 0x7b857e) : (hM > 40 ? 0xe5dfd3 : 0xeee9de));
+      slabMesh.setColorAt(i, tmpCol);
 
-  // 7. Xuzhou Signature Miniature 3D Landmark Silhouettes (戏马台、黄楼、淮塔、苏宁塔、云龙湖音乐厅)
+      // Rooftop penthouse box on taller slabs
+      if (hM > 26) {
+        dummy.position.set(p.x, baseY + hKm, p.z);
+        dummy.scale.set(w * 0.42, Math.min(0.024, hKm * 0.14), d * 0.45);
+        dummy.updateMatrix();
+      } else {
+        dummy.scale.set(0.0001, 0.0001, 0.0001);
+        dummy.updateMatrix();
+      }
+      pentMesh.setMatrixAt(i, dummy.matrix);
+    }
+    slabMesh.instanceMatrix.needsUpdate = true;
+    if (slabMesh.instanceColor) slabMesh.instanceColor.needsUpdate = true;
+    pentMesh.instanceMatrix.needsUpdate = true;
+
+    // CBD high-rise towers + recessed glass crowns
+    for (let i = 0; i < towerList.length; i++) {
+      const [gx, gy, w, d, hM, rot] = towerList[i];
+      const p = geoToWorld(gx, gy);
+      const baseY = sampleElevMeters(p.x, p.z) * 0.001 * st.exag;
+      const hKm = hM * 0.001 * bldScale;
+      dummy.position.set(p.x, baseY, p.z);
+      dummy.rotation.set(0, rot, 0);
+      dummy.scale.set(w, hKm, d);
+      dummy.updateMatrix();
+      twrMesh.setMatrixAt(i, dummy.matrix);
+      tmpCol.setHex(isInk ? (hM > 130 ? 0xf2d2a0 : 0xa5b4b0) : (hM > 130 ? 0xd8dfe3 : 0xe3e7e8));
+      twrMesh.setColorAt(i, tmpCol);
+
+      // Stepped architectural glass crown
+      dummy.position.set(p.x, baseY + hKm, p.z);
+      dummy.scale.set(w * 0.72, hKm * 0.14, d * 0.72);
+      dummy.updateMatrix();
+      crwnMesh.setMatrixAt(i, dummy.matrix);
+    }
+    twrMesh.instanceMatrix.needsUpdate = true;
+    if (twrMesh.instanceColor) twrMesh.instanceColor.needsUpdate = true;
+    crwnMesh.instanceMatrix.needsUpdate = true;
+
+    // Historic pitched-roof courtyards (Hubushan, Huilongwo, Yaowan, Pan'an Water Town)
+    for (let i = 0; i < courtyardList.length; i++) {
+      const [gx, gy, w, d, hM, rot] = courtyardList[i];
+      const p = geoToWorld(gx, gy);
+      const baseY = sampleElevMeters(p.x, p.z) * 0.001 * st.exag;
+      const wallH = hM * 0.00072 * bldScale;
+      const roofH = hM * 0.00055 * bldScale;
+      dummy.position.set(p.x, baseY, p.z);
+      dummy.rotation.set(0, rot, 0);
+      dummy.scale.set(w, wallH, d);
+      dummy.updateMatrix();
+      ctyWMesh.setMatrixAt(i, dummy.matrix);
+
+      dummy.position.set(p.x, baseY + wallH, p.z);
+      dummy.scale.set(w, roofH, d);
+      dummy.updateMatrix();
+      ctyRMesh.setMatrixAt(i, dummy.matrix);
+      // Mix authentic Ming/Qing charcoal-slate tiles with subtle warm terracotta heritage accents
+      tmpCol.setHex(isInk ? (i % 4 === 0 ? 0xa66a54 : 0x5c6460) : (i % 4 === 0 ? 0xb06c55 : 0x626b67));
+      ctyRMesh.setColorAt(i, tmpCol);
+    }
+    ctyWMesh.instanceMatrix.needsUpdate = true;
+    ctyRMesh.instanceMatrix.needsUpdate = true;
+    if (ctyRMesh.instanceColor) ctyRMesh.instanceColor.needsUpdate = true;
+
+    // 2,239 miniature evergreen pines on hills & parklands
+    const tScale = 0.78 + st.exag * 0.14;
+    for (let i = 0; i < treeList.length; i++) {
+      const [gx, gy, sc] = treeList[i];
+      const p = geoToWorld(gx, gy);
+      const baseY = sampleElevMeters(p.x, p.z) * 0.001 * st.exag + 0.012;
+      dummy.position.set(p.x, baseY, p.z);
+      dummy.rotation.set(0, (i * 1.17) % Math.PI, 0);
+      dummy.scale.set(sc, sc * tScale, sc);
+      dummy.updateMatrix();
+      treeLowMesh.setMatrixAt(i, dummy.matrix);
+      treeTopMesh.setMatrixAt(i, dummy.matrix);
+      tmpCol.setHex(isInk ? (i % 3 === 0 ? 0x2f5e4f : 0x264b3f) : (i % 3 === 0 ? 0x357463 : 0x458875));
+      treeLowMesh.setColorAt(i, tmpCol);
+    }
+    treeLowMesh.instanceMatrix.needsUpdate = true;
+    if (treeLowMesh.instanceColor) treeLowMesh.instanceColor.needsUpdate = true;
+    treeTopMesh.instanceMatrix.needsUpdate = true;
+  }
+
+  // ===== 8. Eight Sculpted Multi-Part Miniature Xuzhou Hero Landmarks =====
   function clearGroup(g) {
     while (g.children.length) {
       const ch = g.children.pop();
@@ -449,65 +661,164 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     }
   }
 
+  function addCast(mesh) {
+    mesh.castShadow = enableShadows;
+    mesh.receiveShadow = enableShadows;
+    landmarkGroup.add(mesh);
+  }
+
   function rebuildLandmarks() {
     clearGroup(landmarkGroup);
     const vermilion = new THREE.MeshLambertMaterial({ color: st.night ? 0xdc6b52 : 0xa6422c });
-    const stone = new THREE.MeshLambertMaterial({ color: st.night ? 0xd8d0be : 0xf4efe4 });
-    const bronze = new THREE.MeshLambertMaterial({ color: st.night ? 0xe0a244 : 0xbd7c22 });
-    const s = 0.75 + st.exag * 0.42;
+    const yellowTile = new THREE.MeshLambertMaterial({ color: st.night ? 0xe5b24d : 0xd2972e });
+    const slateTile  = new THREE.MeshLambertMaterial({ color: st.night ? 0x525b58 : 0x535e5a });
+    const stone      = new THREE.MeshLambertMaterial({ color: st.night ? 0xdad2c0 : 0xf6f1e6 });
+    const plinthMat  = new THREE.MeshLambertMaterial({ color: st.night ? 0x7c7b72 : 0xc7c0b0 });
+    const glassMat   = new THREE.MeshPhongMaterial({ color: st.night ? 0x7aa4b5 : 0x8db4c4, specular: 0xffffff, shininess: 80 });
+    const bronze     = new THREE.MeshLambertMaterial({ color: st.night ? 0xe6ad4c : 0xbd7c22 });
+    const s = 0.72 + st.exag * 0.44;
 
-    // 1) 戏马台 & 黄楼 — Double-tier Han/Song Pavilion Silhouettes
-    [['xima', 0.14], ['huanglou', 0.15]].forEach(([id, sz]) => {
-      const p = PLACE_MAP.get(id);
-      if (!p) return;
-      const by = p._elevKm * st.exag + 0.015;
-      const base = new THREE.Mesh(new THREE.BoxGeometry(sz, sz * 0.55 * s, sz), stone);
-      base.position.set(p._wx, by + sz * 0.275 * s, p._wz);
-      const roof1 = new THREE.Mesh(new THREE.ConeGeometry(sz * 0.92, sz * 0.45 * s, 4), vermilion);
-      roof1.rotation.y = Math.PI / 4;
-      roof1.position.set(p._wx, by + sz * 0.72 * s, p._wz);
-      const roof2 = new THREE.Mesh(new THREE.ConeGeometry(sz * 0.62, sz * 0.36 * s, 4), vermilion);
-      roof2.rotation.y = Math.PI / 4;
-      roof2.position.set(p._wx, by + sz * 1.06 * s, p._wz);
-      landmarkGroup.add(base, roof1, roof2);
-    });
+    // 1) 苏宁广场主塔 (Pengcheng Square 266m signature crystalline skyscraper + commercial podium)
+    const sn = llToWorld(34.2655, 117.1886);
+    const snBy = sampleElevMeters(sn.x, sn.z) * 0.001 * st.exag;
+    const snPodium = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.055 * s, 0.16), stone);
+    snPodium.position.set(sn.x, snBy + 0.0275 * s, sn.z);
+    const snShaft1 = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.062, 0.36 * s, 8), glassMat);
+    snShaft1.position.set(sn.x, snBy + 0.235 * s, sn.z);
+    const snShaft2 = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.050, 0.14 * s, 8), glassMat);
+    snShaft2.position.set(sn.x, snBy + 0.485 * s, sn.z);
+    const snSpire = new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.08 * s, 8), bronze);
+    snSpire.position.set(sn.x, snBy + 0.595 * s, sn.z);
+    [snPodium, snShaft1, snShaft2, snSpire].forEach(addCast);
 
-    // 2) 淮海战役烈士纪念塔 — Slender Obelisk Monument Spire
-    const ht = PLACE_MAP.get('huaita');
-    if (ht) {
-      const by = ht._elevKm * st.exag + 0.015;
-      const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.06 * s, 0.14), stone);
-      plinth.position.set(ht._wx, by + 0.03 * s, ht._wz);
-      const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.042, 0.36 * s, 4), stone);
-      spire.rotation.y = Math.PI / 4;
-      spire.position.set(ht._wx, by + 0.24 * s, ht._wz);
-      const cap = new THREE.Mesh(new THREE.ConeGeometry(0.026, 0.05 * s, 4), bronze);
-      cap.rotation.y = Math.PI / 4;
-      cap.position.set(ht._wx, by + 0.44 * s, ht._wz);
-      landmarkGroup.add(plinth, spire, cap);
+    // 2) 戏马台 (Hubushan Summit: 3-tier stone citadel platform + stairs + double-eave vermilion hall)
+    const xm = PLACE_MAP.get('xima');
+    if (xm) {
+      const by = xm._elevKm * st.exag + 0.01;
+      const t1 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.04 * s, 0.20), plinthMat);
+      t1.position.set(xm._wx, by + 0.02 * s, xm._wz);
+      const t2 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.035 * s, 0.15), stone);
+      t2.position.set(xm._wx, by + 0.058 * s, xm._wz);
+      const hall = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.065 * s, 0.10), vermilion);
+      hall.position.set(xm._wx, by + 0.105 * s, xm._wz);
+      const rf1 = new THREE.Mesh(new THREE.ConeGeometry(0.115, 0.048 * s, 4), vermilion);
+      rf1.rotation.y = Math.PI / 4; rf1.position.set(xm._wx, by + 0.158 * s, xm._wz);
+      const rf2 = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.040 * s, 4), bronze);
+      rf2.rotation.y = Math.PI / 4; rf2.position.set(xm._wx, by + 0.198 * s, xm._wz);
+      [t1, t2, hall, rf1, rf2].forEach(addCast);
     }
 
-    // 3) 狮子山汉兵马俑 & 龟山汉墓 — Han Bronze Ceremonial Que-Gate Markers
+    // 3) 黄楼 (Old Yellow River Bank: bluestone terrace + Song yellow-glazed double-eave tower)
+    const hl = PLACE_MAP.get('huanglou');
+    if (hl) {
+      const by = hl._elevKm * st.exag + 0.01;
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.055 * s, 0.18), plinthMat);
+      wall.position.set(hl._wx, by + 0.0275 * s, hl._wz);
+      const body = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.075 * s, 0.12), vermilion);
+      body.position.set(hl._wx, by + 0.092 * s, hl._wz);
+      const yrf1 = new THREE.Mesh(new THREE.ConeGeometry(0.125, 0.048 * s, 4), yellowTile);
+      yrf1.rotation.y = Math.PI / 4; yrf1.position.set(hl._wx, by + 0.150 * s, hl._wz);
+      const yrf2 = new THREE.Mesh(new THREE.ConeGeometry(0.082, 0.044 * s, 4), yellowTile);
+      yrf2.rotation.y = Math.PI / 4; yrf2.position.set(hl._wx, by + 0.194 * s, hl._wz);
+      [wall, body, yrf1, yrf2].forEach(addCast);
+    }
+
+    // 4) 徐州博物馆 (North Foot of Yunlong Mountain: symmetrical wings + grand central hall)
+    const ms = PLACE_MAP.get('museum');
+    if (ms) {
+      const by = ms._elevKm * st.exag + 0.01;
+      const base = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.025 * s, 0.14), plinthMat);
+      base.position.set(ms._wx, by + 0.0125 * s, ms._wz);
+      const wings = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.055 * s, 0.095), stone);
+      wings.position.set(ms._wx, by + 0.052 * s, ms._wz);
+      const center = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.082 * s, 0.115), stone);
+      center.position.set(ms._wx, by + 0.066 * s, ms._wz);
+      const canopy = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.016 * s, 0.14), slateTile);
+      canopy.position.set(ms._wx, by + 0.112 * s, ms._wz);
+      [base, wings, center, canopy].forEach(addCast);
+    }
+
+    // 5) 淮海战役烈士纪念塔 (Three-tier plaza + slender tapered white obelisk + golden star crest + relief walls)
+    const ht = PLACE_MAP.get('huaita');
+    if (ht) {
+      const by = ht._elevKm * st.exag + 0.012;
+      const plaza = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.03 * s, 8), plinthMat);
+      plaza.position.set(ht._wx, by + 0.015 * s, ht._wz);
+      const ped = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.06 * s, 0.10), stone);
+      ped.position.set(ht._wx, by + 0.06 * s, ht._wz);
+      const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.042, 0.40 * s, 4), stone);
+      spire.rotation.y = Math.PI / 4; spire.position.set(ht._wx, by + 0.28 * s, ht._wz);
+      const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.026), bronze);
+      star.position.set(ht._wx, by + 0.50 * s, ht._wz);
+      const flankL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.045 * s, 0.022), stone);
+      flankL.position.set(ht._wx - 0.10, by + 0.05 * s, ht._wz);
+      const flankR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.045 * s, 0.022), stone);
+      flankR.position.set(ht._wx + 0.10, by + 0.05 * s, ht._wz);
+      [plaza, ped, spire, star, flankL, flankR].forEach(addCast);
+    }
+
+    // 6) 云龙湖音乐厅 (Layered sculptural white lotus shell) + 湖中路玉带桥 (Arched bridge across Yunlong Lake!)
+    const ch = llToWorld(34.2432, 117.1434);
+    const domePts = [
+      new THREE.Vector2(0.001, 0.105 * s),
+      new THREE.Vector2(0.055, 0.095 * s),
+      new THREE.Vector2(0.105, 0.062 * s),
+      new THREE.Vector2(0.132, 0.018 * s),
+      new THREE.Vector2(0.145, 0)
+    ];
+    const concertDome = new THREE.Mesh(new THREE.LatheGeometry(domePts, 20), stone);
+    concertDome.scale.set(1.25, 1.0, 0.86);
+    concertDome.position.set(ch.x, 0.028, ch.z);
+    addCast(concertDome);
+
+    // 玉带桥 (Yudai Arch Bridge mid-causeway on Yunlong Lake)
+    const br = llToWorld(34.2368, 117.1517);
+    const archCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(br.x - 0.04, 0.030, br.z - 0.18),
+      new THREE.Vector3(br.x - 0.04, 0.082, br.z),
+      new THREE.Vector3(br.x - 0.04, 0.030, br.z + 0.18)
+    ]);
+    const archL = new THREE.Mesh(new THREE.TubeGeometry(archCurve, 18, 0.011, 6, false), stone);
+    const archR = archL.clone();
+    archR.position.x = 0.08;
+    [archL, archR].forEach(addCast);
+
+    // 7) 狮子山汉兵马俑馆 (Han truncated-pyramid hall + twin Que towers) & 龟山汉墓 (Twin Han Que gates)
+    const sh = PLACE_MAP.get('han');
+    if (sh) {
+      const by = sh._elevKm * st.exag + 0.012;
+      const hall = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.125, 0.075 * s, 4), plinthMat);
+      hall.rotation.y = Math.PI / 4; hall.position.set(sh._wx, by + 0.0375 * s, sh._wz);
+      const top = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.016 * s, 0.105), bronze);
+      top.position.set(sh._wx, by + 0.082 * s, sh._wz);
+      [hall, top].forEach(addCast);
+    }
     ['han', 'guishan'].forEach(id => {
       const p = PLACE_MAP.get(id);
       if (!p) return;
-      const by = p._elevKm * st.exag + 0.015;
-      [-0.065, 0.065].forEach(dx => {
-        const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.14 * s, 0.045), stone);
-        pillar.position.set(p._wx + dx, by + 0.07 * s, p._wz);
-        const top = new THREE.Mesh(new THREE.ConeGeometry(0.052, 0.045 * s, 4), bronze);
-        top.rotation.y = Math.PI / 4;
-        top.position.set(p._wx + dx, by + 0.16 * s, p._wz);
-        landmarkGroup.add(pillar, top);
+      const by = p._elevKm * st.exag + 0.012;
+      const zOff = id === 'han' ? 0.15 : 0;
+      [-0.075, 0.075].forEach(dx => {
+        const pil = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.13 * s, 0.042), stone);
+        pil.position.set(p._wx + dx, by + 0.065 * s, p._wz + zOff);
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(0.052, 0.042 * s, 4), bronze);
+        cap.rotation.y = Math.PI / 4; cap.position.set(p._wx + dx, by + 0.150 * s, p._wz + zOff);
+        [pil, cap].forEach(addCast);
       });
     });
 
-    // 4) 云龙湖音乐厅 — Lakeside Sculptural Crescent Dome near Yunlong Lake North-West
-    const concertPos = llToWorld(34.2428, 117.1432);
-    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), stone);
-    dome.scale.set(1.3, 0.72 * s, 0.9);
-    dome.position.set(concertPos.x, 0.022, concertPos.z);
-    landmarkGroup.add(dome);
+    // 8) 宝莲寺大雄宝殿 (Tiered golden-tile grand monastery hall)
+    const bl = PLACE_MAP.get('baolian');
+    if (bl) {
+      const by = bl._elevKm * st.exag + 0.01;
+      const base = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.035 * s, 0.18), stone);
+      base.position.set(bl._wx, by + 0.0175 * s, bl._wz);
+      const hall = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.08 * s, 0.13), vermilion);
+      hall.position.set(bl._wx, by + 0.075 * s, bl._wz);
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.075 * s, 4), yellowTile);
+      roof.rotation.y = Math.PI / 4; roof.position.set(bl._wx, by + 0.150 * s, bl._wz);
+      [base, hall, roof].forEach(addCast);
+    }
   }
 
   // ===== Mode: 烟火热力 (3D Hex Towers) =====
@@ -534,7 +845,6 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     clearGroup(hexGroup);
     hexCells = []; hexHitMeshes = []; peakHex = null;
     if (st.mode !== 'hex') return;
-
     const buckets = new Map();
     st.items.forEach(p => {
       const [q, r] = worldToHex(p._wx, p._wz);
@@ -562,12 +872,12 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
       const mat = new THREE.MeshLambertMaterial({
         color: isSel ? (st.night ? 0xf2c97d : 0x7c2918) : col,
         emissive: isSel ? 0x5c2314 : col.clone().multiplyScalar(st.night ? 0.25 : 0.07),
-        transparent: true,
-        opacity: isSel ? 0.98 : 0.90
+        transparent: true, opacity: isSel ? 0.98 : 0.90
       });
       const mesh = new THREE.Mesh(baseGeom.clone(), mat);
       mesh.position.set(cell.x, by, cell.z);
       mesh.scale.set(1, h, 1);
+      mesh.castShadow = enableShadows;
       mesh.userData.hexCell = cell;
       hexGroup.add(mesh);
       hexHitMeshes.push(mesh);
@@ -586,9 +896,8 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     renderSubbar();
   }
 
-  // ===== Mode: 景食光弧 (3D Parabolic Coupling Arcs) =====
+  // ===== Mode: 景食光弧 =====
   let linkPulses = [], activeLinkTargets = [];
-
   function getNearbyOpposite(anchor, radiusKm) {
     const tType = anchor.resourceType === 'play' ? 'food' : 'play';
     return ALL_PLACES
@@ -600,10 +909,7 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
 
   function rebuildLinks() {
     clearGroup(linkGroup);
-    linkPulses = [];
-    activeLinkTargets = [];
-
-    // Show 3D links either in explicit 'link' mode OR when a single POI is selected in 'atlas' mode!
+    linkPulses = []; activeLinkTargets = [];
     const anchor = st.selectedId ? PLACE_MAP.get(st.selectedId) : (st.mode === 'link' ? (PLACE_MAP.get('huilong') || ALL_PLACES[0]) : null);
     if (!anchor) return;
     if (st.mode === 'link') st.selectedId = anchor.id;
@@ -662,14 +968,12 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
 
   // ===== Routes / Planner / Cultural Era 3D Arcs =====
   let routePulses = [];
-
   function rebuildRoutes() {
     clearGroup(routeGroup);
     routePulses = [];
     const pts = st.routePoints;
     if (!pts || pts.length < 2) return;
     const colHex = new THREE.Color(st.routeColor || '#a6422c');
-
     for (let i = 0; i < pts.length - 1; i++) {
       const a = pts[i], b = pts[i + 1];
       const d = Math.hypot(a._wx - b._wx, a._wz - b._wz);
@@ -690,36 +994,46 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     }
   }
 
-  // ===== Theme Sync =====
+  // ===== Theme Application =====
   function applyTheme(isNight) {
     st.night = !!isNight;
     container.classList.toggle('xz3d-ink', st.night);
     const bgHex = st.night ? 0x171b19 : 0xf1ede4;
     scene.background = new THREE.Color(bgHex);
-    scene.fog = new THREE.FogExp2(bgHex, st.night ? 0.0052 : 0.0040);
+    scene.fog = new THREE.FogExp2(bgHex, st.night ? 0.0052 : 0.0038);
 
     hemiLight.color.setHex(st.night ? 0xc2c8be : 0xfffcf5);
     hemiLight.groundColor.setHex(st.night ? 0x141a17 : 0xc4bfb0);
-    hemiLight.intensity = st.night ? 0.72 : 0.68;
-    dirLight.color.setHex(st.night ? 0xffdfb8 : 0xfff7e8);
-    dirLight.intensity = st.night ? 0.68 : 0.56;
+    hemiLight.intensity = st.night ? 0.70 : 0.64;
+    dirLight.color.setHex(st.night ? 0xffdfb8 : 0xfff6e5);
+    dirLight.intensity = st.night ? 0.66 : 0.62;
     rimLight.color.setHex(st.night ? 0x6ea696 : 0x9ec0b4);
-    rimLight.intensity = st.night ? 0.24 : 0.14;
+    rimLight.intensity = st.night ? 0.24 : 0.16;
 
     colorTerrain(st.night);
-    lakeFillMat.color.setHex(st.night ? 0x224c5c : 0x7eb6c8);
+    lakeFillMat.color.setHex(st.night ? 0x224c5c : 0x7cb5c8);
+    lakeFillMat.specular.setHex(st.night ? 0x5c8fa0 : 0xdff2f8);
     lakeEdgeMat.color.setHex(st.night ? 0x5ca3ba : 0x286493);
-    riverMat.color.setHex(st.night ? 0x2d6275 : 0x7ab2c4);
+    riverMat.color.setHex(st.night ? 0x2d6275 : 0x78b1c4);
     riverGlowMat.color.setHex(st.night ? 0x6ab4cc : 0x286493);
+    parkFillMat.color.setHex(st.night ? 0x234237 : 0xb7d1bc);
+    parkEdgeMat.color.setHex(st.night ? 0x457564 : 0x5c8f7b);
     majorRoadMat.color.setHex(st.night ? 0xd99b43 : 0xc68b33);
-    majorRoadGlowMat.color.setHex(st.night ? 0xf5cc80 : 0xebd7b0);
+    majorRoadGlowMat.color.setHex(st.night ? 0xf5cc80 : 0xe9d8b5);
     minorRoadMat.color.setHex(st.night ? 0x3b443f : 0xcbc5b7);
     districtLineMat.color.setHex(st.night ? 0x7a857c : 0x998e7c);
 
-    bldSideMat.map = st.night ? inkBldTex : paperBldTex;
-    bldSideMat.needsUpdate = true;
-    bldRoofMat.color.setHex(st.night ? 0x2d3530 : 0xdbd5c8);
-    populateBuildings(st.night);
+    slabSideMat.map = st.night ? texSlabInk : texSlabPaper; slabSideMat.needsUpdate = true;
+    slabRoofMat.color.setHex(st.night ? 0x2d3530 : 0xdad3c5);
+    pentMat.color.setHex(st.night ? 0x262d29 : 0xc8c0b1);
+    twrSideMat.map = st.night ? texTwrInk : texTwrPaper; twrSideMat.needsUpdate = true;
+    twrRoofMat.color.setHex(st.night ? 0x3b4d52 : 0xcbd6dc);
+    twrCrownMat.color.setHex(st.night ? 0x56717a : 0x9ebbc9);
+    ctyWallMat.map = st.night ? texCtyInk : texCtyPaper; ctyWallMat.needsUpdate = true;
+    ctyRoofMat.color.setHex(st.night ? 0x595f5b : 0x676d6a);
+    treeTopMat.color.setHex(st.night ? 0x39705e : 0x569682);
+
+    populateBuildingsAndTrees(st.night);
     rebuildLandmarks();
     if (st.mode === 'hex') rebuildHex();
     rebuildLinks();
@@ -731,14 +1045,14 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     if (st.mode === 'hex' && peakHex) {
       subbarEl.hidden = false;
       subbarEl.innerHTML = `
-        <span>烟火集聚峰值：<strong>${peakHex.items.length} 处</strong>（${esc(peakHex.items[0]?.area || '')} · ${esc(peakHex.items[0]?.name || '')}周边）</span>
-        <button class="xz3d-sub-btn" data-sub="peak">定位烟火峰值 ↗</button>
+        <span>峰值 <strong>${peakHex.items.length} 处</strong>（${esc(peakHex.items[0]?.area || '')}）</span>
+        <button class="xz3d-sub-btn" data-sub="peak">定位峰值 ↗</button>
       `;
     } else if (st.mode === 'link') {
       const anchor = PLACE_MAP.get(st.selectedId);
       subbarEl.hidden = false;
       subbarEl.innerHTML = `
-        <span>光弧中心：<strong>${esc(anchor?.name || '点击地点')}</strong>（联动 ${activeLinkTargets.length} 处）</span>
+        <span><strong>${esc(anchor?.name || '点击地点')}</strong>（联动 ${activeLinkTargets.length}）</span>
         <button class="xz3d-sub-btn ${st.linkRadiusKm === 0.5 ? 'active' : ''}" data-rad="0.5">500 m</button>
         <button class="xz3d-sub-btn ${st.linkRadiusKm === 1.0 ? 'active' : ''}" data-rad="1.0">1 km</button>
       `;
@@ -785,13 +1099,13 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
 
     if (mode === 'hex') {
       rebuildHex();
-      flyTo({ x: 0.4, z: 0.5, dist: 11.2, yaw: -0.22, pitch: 0.62 }, 900);
+      flyTo({ x: 0.4, z: 0.5, dist: 11.0, yaw: -0.22, pitch: 0.60 }, 900);
     } else if (mode === 'link') {
       if (!st.selectedId) st.selectedId = 'huilong';
       const anchor = PLACE_MAP.get(st.selectedId) || ALL_PLACES[0];
       rebuildLinks();
-      flyTo({ x: anchor._wx, z: anchor._wz, dist: 3.4, yaw: 0.28, pitch: 0.58 }, 900);
-      onSelectPlace(anchor.id, false);
+      flyTo({ x: anchor._wx, z: anchor._wz, dist: 3.3, yaw: 0.28, pitch: 0.56 }, 900);
+      if (!isSmallScreen()) onSelectPlace(anchor.id, false);
     } else if (mode === 'era' && ERAS.length) {
       const era = ERAS[st.eraIndex] || ERAS[0];
       onSelectEra(era.id);
@@ -864,10 +1178,11 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     hitTargets = [];
 
     const pal = st.night ? PAL.ink : PAL.paper;
-    const boxes = [
-      [0, 0, 210, 86],
-      [w / 2 - 220, 0, w / 2 + 220, 74]
-    ];
+    const mobile = isSmallScreen();
+    const boxes = mobile
+      ? [[0, 0, w, 64]]
+      : [[0, 0, 210, 86], [w / 2 - 220, 0, w / 2 + 220, 74]];
+
     function canPlace(x, y, tw, th) {
       const x1 = x - tw / 2 - 4, x2 = x + tw / 2 + 4, y1 = y - th / 2 - 4, y2 = y + th / 2 + 4;
       for (let i = 0; i < boxes.length; i++) {
@@ -878,7 +1193,7 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
       return true;
     }
     function label(text, x, y, size = 12, color = null, force = false) {
-      marksCtx.font = `600 ${size}px "Microsoft YaHei", "PingFang SC", sans-serif`;
+      marksCtx.font = `600 ${mobile ? Math.max(10.5, size - 1) : size}px "Microsoft YaHei", "PingFang SC", sans-serif`;
       const tw = marksCtx.measureText(text).width;
       if (!force && !canPlace(x, y, tw, size + 2)) return false;
       if (force) boxes.push([x - tw / 2 - 4, y - size / 2 - 4, x + tw / 2 + 4, y + size / 2 + 4]);
@@ -911,7 +1226,6 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
       });
     }
 
-    // HEX MODE
     if (st.mode === 'hex') {
       hexCells.forEach(cell => {
         const sc = project(cell.x, cell.topY + 0.08, cell.z, w, h);
@@ -920,12 +1234,11 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
         if (cell.items.length >= 2 || hi || camCur.dist < 14) {
           label(String(cell.items.length), sc.sx, sc.sy, hi ? 13 : 11, hi ? pal.seal : (st.night ? '#f5efe2' : '#292e2a'), hi);
         }
-        hitTargets.push({ x: sc.sx, y: sc.sy, r: 16, kind: 'hex', data: cell });
+        hitTargets.push({ x: sc.sx, y: sc.sy, r: mobile ? 22 : 16, kind: 'hex', data: cell });
       });
       return;
     }
 
-    // LINK MODE
     if (st.mode === 'link') {
       const anchor = PLACE_MAP.get(st.selectedId);
       if (!anchor) return;
@@ -939,38 +1252,35 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
         marksCtx.fillStyle = placeColor(p);
         marksCtx.beginPath(); marksCtx.arc(sc.sx, sc.sy, 3.2, 0, Math.PI * 2); marksCtx.fill();
         marksCtx.globalAlpha = 1;
-        hitTargets.push({ x: sc.sx, y: sc.sy, r: 9, kind: 'place', data: p });
+        hitTargets.push({ x: sc.sx, y: sc.sy, r: mobile ? 15 : 9, kind: 'place', data: p });
       });
       activeLinkTargets.forEach(({ place: p, km }, idx) => {
         const sc = project(p._wx, p._elevKm * st.exag + 0.08, p._wz, w, h);
         if (!sc) return;
         drawPin(sc.sx, sc.sy, p.resourceType, placeColor(p), false);
-        if (idx < 7) label(`${p.name} · ${Math.round(km * 1000)}m`, sc.sx, sc.sy - 14, 11, st.night ? '#f2d8b8' : '#543b2c');
-        hitTargets.push({ x: sc.sx, y: sc.sy, r: 12, kind: 'place', data: p });
+        if (idx < (mobile ? 4 : 7)) label(`${p.name} · ${Math.round(km * 1000)}m`, sc.sx, sc.sy - 14, 11, st.night ? '#f2d8b8' : '#543b2c');
+        hitTargets.push({ x: sc.sx, y: sc.sy, r: mobile ? 18 : 12, kind: 'place', data: p });
       });
       if (asc) {
         drawPin(asc.sx, asc.sy, anchor.resourceType, pal.seal, true);
         label(anchor.name, asc.sx, asc.sy - 18, 13.5, pal.seal, true);
-        hitTargets.push({ x: asc.sx, y: asc.sy, r: 16, kind: 'place', data: anchor });
+        hitTargets.push({ x: asc.sx, y: asc.sy, r: mobile ? 22 : 16, kind: 'place', data: anchor });
       }
       return;
     }
 
-    // ROUTE / PLANNER / ERA NUMBERED STOPS OVERLAY
     const badgeMap = new Map(st.routeBadges.map(b => [b.p.id, b.label]));
-
-    // ATLAS / ERA DEFAULT MODE WITH SMART CLUSTERING
     const projected = [];
     for (let i = 0; i < st.items.length; i++) {
       const p = st.items[i];
       const sc = project(p._wx, p._elevKm * st.exag + 0.08, p._wz, w, h);
       if (!sc || sc.sx < -24 || sc.sx > w + 24 || sc.sy < -24 || sc.sy > h + 24) continue;
-      if (sc.sx < 195 && sc.sy < 82) continue;
+      if (!mobile && sc.sx < 195 && sc.sy < 82) continue;
       const gsc = project(p._wx, p._elevKm * st.exag, p._wz, w, h);
       projected.push({ p, sx: sc.sx, sy: sc.sy, gy: gsc ? gsc.sy : sc.sy });
     }
 
-    const clusterPx = camCur.dist < 3.6 ? 0 : camCur.dist < 8 ? 22 : camCur.dist < 22 ? 30 : 36;
+    const clusterPx = camCur.dist < 3.4 ? 0 : camCur.dist < 8 ? (mobile ? 26 : 22) : camCur.dist < 22 ? 32 : 38;
     const clusters = [];
     if (clusterPx > 0) {
       projected.forEach(item => {
@@ -1009,17 +1319,14 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
           marksCtx.arc(item.sx, item.sy, 12, 0, Math.PI * 2);
           marksCtx.fillStyle = st.routeColor || pal.seal;
           marksCtx.fill();
-          marksCtx.lineWidth = 2.2;
-          marksCtx.strokeStyle = '#faf8f3';
-          marksCtx.stroke();
+          marksCtx.lineWidth = 2.2; marksCtx.strokeStyle = '#faf8f3'; marksCtx.stroke();
           marksCtx.fillStyle = '#ffffff';
           marksCtx.font = '700 11px Inter, sans-serif';
-          marksCtx.textAlign = 'center';
-          marksCtx.textBaseline = 'middle';
+          marksCtx.textAlign = 'center'; marksCtx.textBaseline = 'middle';
           marksCtx.fillText(badgeText, item.sx, item.sy + 0.5);
           marksCtx.restore();
           label(p.name, item.sx, item.sy - 18, 12.5, st.routeColor || pal.seal, true);
-          hitTargets.push({ x: item.sx, y: item.sy, r: 16, kind: 'place', data: p });
+          hitTargets.push({ x: item.sx, y: item.sy, r: mobile ? 22 : 16, kind: 'place', data: p });
         } else {
           if (Math.abs(item.gy - item.sy) > 2) {
             marksCtx.strokeStyle = st.night ? 'rgba(255,255,255,0.28)' : 'rgba(41,46,42,0.26)';
@@ -1030,7 +1337,7 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
           if (isSel || LANDMARK_NAMES.has(p.id) || camCur.dist < 5.5) {
             label(p.name, item.sx, item.sy - (isSel ? 17 : 13), isSel ? 13 : 11.5, isSel ? pal.seal : null, isSel);
           }
-          hitTargets.push({ x: item.sx, y: item.sy, r: isSel ? 15 : 11, kind: 'place', data: p });
+          hitTargets.push({ x: item.sx, y: item.sy, r: mobile ? 20 : (isSel ? 15 : 11), kind: 'place', data: p });
         }
       } else {
         const playC = c.items.filter(x => x.p.resourceType === 'play').length;
@@ -1048,34 +1355,75 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
         marksCtx.restore();
         const lm = c.items.find(x => LANDMARK_NAMES.has(x.p.id));
         if (lm && camCur.dist < 26) label(lm.p.name, c.sx, c.sy - r - 9, 11.5);
-        hitTargets.push({ x: c.sx, y: c.sy, r: r + 4, kind: 'cluster', data: c.items.map(x => x.p) });
+        hitTargets.push({ x: c.sx, y: c.sy, r: r + (mobile ? 8 : 4), kind: 'cluster', data: c.items.map(x => x.p) });
       }
     });
   }
 
-  // ===== Interaction =====
+  // ===== Full Desktop + Multi-Touch Mobile Interaction (1-finger Pan, 2-finger Pinch + Twist + Tilt) =====
   const raycaster = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
+  const pointers = new Map();
   let dragMode = null, downX = 0, downY = 0, lastX = 0, lastY = 0, moved = false;
+  let prevPinchDist = 0, prevPinchAng = 0, prevPinchMidY = 0;
 
   marksCanvas.addEventListener('contextmenu', e => e.preventDefault());
+
   marksCanvas.addEventListener('pointerdown', e => {
     flyAnim = null;
     marksCanvas.setPointerCapture(e.pointerId);
-    downX = lastX = e.clientX; downY = lastY = e.clientY;
-    moved = false;
-    dragMode = (e.button === 2 || e.shiftKey) ? 'orbit' : 'pan';
-    marksCanvas.classList.add('dragging');
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (pointers.size === 1) {
+      downX = lastX = e.clientX; downY = lastY = e.clientY;
+      moved = false;
+      dragMode = (e.button === 2 || e.shiftKey) ? 'orbit' : 'pan';
+      marksCanvas.classList.add('dragging');
+    } else if (pointers.size === 2) {
+      moved = true;
+      dragMode = 'pinch';
+      const [p1, p2] = [...pointers.values()];
+      prevPinchDist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+      prevPinchAng = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+      prevPinchMidY = (p1.y + p2.y) * 0.5;
+    }
   });
 
   marksCanvas.addEventListener('pointermove', e => {
     const rect = container.getBoundingClientRect();
     const cx = e.clientX - rect.left, cy = e.clientY - rect.top;
+
+    if (pointers.has(e.pointerId)) {
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+
+    if (pointers.size === 2 && dragMode === 'pinch') {
+      const [p1, p2] = [...pointers.values()];
+      const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+      const ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+      const midY = (p1.y + p2.y) * 0.5;
+
+      if (prevPinchDist > 12 && dist > 12) {
+        camDst.dist = Math.max(1.25, Math.min(132, camDst.dist * (prevPinchDist / dist)));
+      }
+      let dAng = ang - prevPinchAng;
+      if (dAng > Math.PI) dAng -= Math.PI * 2;
+      if (dAng < -Math.PI) dAng += Math.PI * 2;
+      camDst.yaw += dAng * 0.9;
+      camDst.pitch = Math.max(0.28, Math.min(1.48, camDst.pitch + (midY - prevPinchMidY) * 0.005));
+
+      prevPinchDist = dist;
+      prevPinchAng = ang;
+      prevPinchMidY = midY;
+      tipEl.hidden = true;
+      return;
+    }
+
     const dx = e.clientX - lastX, dy = e.clientY - lastY;
     lastX = e.clientX; lastY = e.clientY;
 
-    if (dragMode) {
-      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 4) moved = true;
+    if (dragMode && pointers.size === 1) {
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) moved = true;
       if (dragMode === 'orbit') {
         camDst.yaw -= dx * 0.0065;
         camDst.pitch = Math.max(0.28, Math.min(1.48, camDst.pitch + dy * 0.006));
@@ -1088,29 +1436,41 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
       return;
     }
 
-    const hit = findHit(cx, cy);
-    marksCanvas.classList.toggle('pointing', !!hit);
-    if (hit) {
-      if (hit.kind === 'place') tipEl.innerHTML = `<b>${esc(hit.data.name)}</b><small>${esc(hit.data.area)} · ${esc(hit.data.standardCategory || hit.data.tag)}</small>`;
-      else if (hit.kind === 'cluster') tipEl.innerHTML = `<b>${hit.data.length} 处地点聚合</b><small>点击放大展开</small>`;
-      else tipEl.innerHTML = `<b>烟火热力格 · ${hit.data.items.length} 处</b><small>点击查看全部点位</small>`;
-      tipEl.style.left = `${Math.min(rect.width - 230, cx + 14)}px`;
-      tipEl.style.top = `${Math.max(12, cy - 12)}px`;
-      tipEl.hidden = false;
-    } else {
-      tipEl.hidden = true;
+    // Desktop hover tooltip only
+    if (e.pointerType === 'mouse') {
+      const hit = findHit(cx, cy);
+      marksCanvas.classList.toggle('pointing', !!hit);
+      if (hit) {
+        if (hit.kind === 'place') tipEl.innerHTML = `<b>${esc(hit.data.name)}</b><small>${esc(hit.data.area)} · ${esc(hit.data.standardCategory || hit.data.tag)}</small>`;
+        else if (hit.kind === 'cluster') tipEl.innerHTML = `<b>${hit.data.length} 处地点聚合</b><small>点击放大展开</small>`;
+        else tipEl.innerHTML = `<b>烟火热力格 · ${hit.data.items.length} 处</b><small>点击查看全部点位</small>`;
+        tipEl.style.left = `${Math.min(rect.width - 230, cx + 14)}px`;
+        tipEl.style.top = `${Math.max(12, cy - 12)}px`;
+        tipEl.hidden = false;
+      } else {
+        tipEl.hidden = true;
+      }
     }
   });
 
-  marksCanvas.addEventListener('pointerup', e => {
-    const wasDrag = moved;
-    dragMode = null;
-    marksCanvas.classList.remove('dragging');
-    if (!wasDrag) {
-      const rect = container.getBoundingClientRect();
-      handleClick(e.clientX - rect.left, e.clientY - rect.top, rect.width, rect.height);
+  function onPointerEnd(e) {
+    pointers.delete(e.pointerId);
+    if (pointers.size === 0) {
+      const wasDrag = moved;
+      dragMode = null;
+      marksCanvas.classList.remove('dragging');
+      if (!wasDrag) {
+        const rect = container.getBoundingClientRect();
+        handleClick(e.clientX - rect.left, e.clientY - rect.top, rect.width, rect.height);
+      }
+    } else if (pointers.size === 1) {
+      const [rem] = [...pointers.values()];
+      lastX = rem.x; lastY = rem.y;
+      dragMode = 'pan';
     }
-  });
+  }
+  marksCanvas.addEventListener('pointerup', onPointerEnd);
+  marksCanvas.addEventListener('pointercancel', onPointerEnd);
 
   marksCanvas.addEventListener('wheel', e => {
     e.preventDefault();
@@ -1158,7 +1518,6 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     }
   }
 
-  // Internal HUD button events
   container.addEventListener('click', e => {
     const mBtn = e.target.closest('[data-m3d]');
     if (mBtn) { setMode(mBtn.dataset.m3d); return; }
@@ -1178,14 +1537,14 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     if (actBtn) {
       const act = actBtn.dataset.act;
       if (act === 'north') flyTo({ yaw: 0 }, 600);
-      else if (act === 'tilt') flyTo({ pitch: camDst.pitch > 1.05 ? 0.56 : 1.36 }, 650);
+      else if (act === 'tilt') flyTo({ pitch: camDst.pitch > 1.05 ? 0.54 : 1.36 }, 650);
       else if (act === 'orbit') { st.autoOrbit = !st.autoOrbit; actBtn.classList.toggle('active', st.autoOrbit); }
       else if (act === 'exag') {
         const steps = [1.5, 3.0, 4.5];
         st.exag = steps[(steps.indexOf(st.exag) + 1) % steps.length];
         actBtn.textContent = `山势${st.exag}×`;
         terrainGroup.scale.y = st.exag;
-        populateBuildings(st.night);
+        populateBuildingsAndTrees(st.night);
         rebuildLandmarks();
         if (st.mode === 'hex') rebuildHex();
         rebuildLinks();
@@ -1196,7 +1555,7 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
 
     if (e.target.closest('[data-sub="peak"]') && peakHex) {
       showHexPopover(peakHex);
-      flyTo({ x: peakHex.x, z: peakHex.z, dist: 5.4, yaw: 0.30, pitch: 0.56 }, 900);
+      flyTo({ x: peakHex.x, z: peakHex.z, dist: 5.4, yaw: 0.30, pitch: 0.54 }, 900);
       return;
     }
     const radBtn = e.target.closest('[data-rad]');
@@ -1221,7 +1580,7 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     }
   });
 
-  // ===== Resize & Render Loop =====
+  // ===== ResizeObserver + Render Loop =====
   function syncSize() {
     const rect = container.getBoundingClientRect();
     const w = Math.max(1, Math.floor(rect.width)), h = Math.max(1, Math.floor(rect.height));
@@ -1230,6 +1589,9 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     renderer.setSize(w, h, false);
   }
   window.addEventListener('resize', () => { if (st.active) syncSize(); });
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => { if (st.active) syncSize(); }).observe(container);
+  }
 
   let rafId = 0, lastT = performance.now();
   function tick(now) {
@@ -1282,7 +1644,6 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
   terrainGroup.scale.y = st.exag;
   applyTheme(false);
 
-  // ===== Public Controller API called by app.js =====
   return {
     setActive(on) {
       st.active = !!on;
@@ -1311,7 +1672,7 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
       if (openLinkMode) setMode('link');
       else {
         rebuildLinks();
-        flyTo({ x: p._wx, z: p._wz, dist: 3.6, pitch: 0.56 }, 850);
+        flyTo({ x: p._wx, z: p._wz, dist: 3.3, pitch: 0.54 }, 850);
       }
     },
     setRoute(points, color, badges = []) {
@@ -1330,7 +1691,7 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     fitItems(items) {
       if (!items || !items.length) { flyTo(XUZHOU_PRESETS[1].cam, 900); return; }
       if (items.length === 1) {
-        flyTo({ x: items[0]._wx, z: items[0]._wz, dist: 3.8, pitch: 0.56 }, 850);
+        flyTo({ x: items[0]._wx, z: items[0]._wz, dist: 3.4, pitch: 0.54 }, 850);
         return;
       }
       let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
@@ -1339,8 +1700,8 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
         if (p._wz < minZ) minZ = p._wz; if (p._wz > maxZ) maxZ = p._wz;
       });
       const span = Math.max(2.2, Math.hypot(maxX - minX, maxZ - minZ));
-      const dist = Math.max(3.6, Math.min(92, span * 1.15));
-      flyTo({ x: (minX + maxX) * 0.5, z: (minZ + maxZ) * 0.5, dist, pitch: dist > 35 ? 0.86 : 0.64 }, 950);
+      const dist = Math.max(3.4, Math.min(92, span * 1.15));
+      flyTo({ x: (minX + maxX) * 0.5, z: (minZ + maxZ) * 0.5, dist, pitch: dist > 35 ? 0.86 : 0.62 }, 950);
     }
   };
 };

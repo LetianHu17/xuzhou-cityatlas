@@ -125,6 +125,11 @@ function ensureStage3D() {
   return stage3D;
 }
 
+function setMobileSheetCollapsed(collapsed) {
+  document.body.classList.toggle('list-collapsed', collapsed);
+  $('#mobileToggle').textContent = collapsed ? '展开列表' : '收起列表';
+}
+
 function toggle3DView(on, presetMode = null) {
   if (on) {
     const s3 = ensureStage3D();
@@ -135,6 +140,13 @@ function toggle3DView(on, presetMode = null) {
     $('#toggle3d').textContent = '2D';
     $('#toggle3d').title = '切回二维地图';
     $('#context').textContent = '宣 纸 青 绿 三 维 舆 图';
+    if (matchMedia('(max-width:760px)').matches) {
+      setMobileSheetCollapsed(true);
+      if (!window._xzMobile3dHint) {
+        window._xzMobile3dHint = true;
+        toast('单指拖动平移 · 双指捏合缩放与旋转视角');
+      }
+    }
     s3.setActive(true);
     s3.setNight(state.isNight);
     syncStage3DData();
@@ -1014,9 +1026,19 @@ $('#retryMap').onclick = () => mapAdapter ? mapAdapter.retry() : initMap();
 $('#about').onclick = () => $('#aboutDialog').showModal();
 $('#closeAbout').onclick = () => $('#aboutDialog').close();
 $('#mobileToggle').onclick = () => {
-  document.body.classList.toggle('list-collapsed');
-  $('#mobileToggle').textContent = document.body.classList.contains('list-collapsed') ? '展开列表' : '收起列表';
+  setMobileSheetCollapsed(!document.body.classList.contains('list-collapsed'));
 };
+(() => {
+  const handle = $('#sheetHandle');
+  if (!handle) return;
+  let sy = 0;
+  handle.addEventListener('click', () => setMobileSheetCollapsed(!document.body.classList.contains('list-collapsed')));
+  handle.addEventListener('touchstart', e => { sy = e.touches[0].clientY; }, { passive: true });
+  handle.addEventListener('touchend', e => {
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dy) > 24) setMobileSheetCollapsed(dy > 0);
+  }, { passive: true });
+})();
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeDetail();
