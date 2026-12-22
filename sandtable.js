@@ -507,33 +507,30 @@ GEO.waterPolys.forEach(poly => {
   waterGroup.add(new THREE.Line(eGeom, lakeEdgeMat));
 });
 
-// Rivers & Canals as crisp glowing ribbons + centerline highlights
-const riverRibbon = new THREE.Mesh(buildRibbonGeometry(GEO.rivers, 0.115, 0.019), riverMat);
+// Rivers & Canals as smooth ribbons
+const riverRibbon = new THREE.Mesh(buildRibbonGeometry(GEO.rivers, 0.11, 0.019), riverMat);
 waterGroup.add(riverRibbon);
-GEO.rivers.forEach(line => {
-  const pts = line.map(pt => new THREE.Vector3(pt[0], 0.025, -pt[1]));
-  waterGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), riverGlowMat));
-});
 
-// ===== 4. Arterial Road Network (Glowing Golden Highways + Urban Street Mesh) =====
-const majorRoadMat = new THREE.MeshBasicMaterial({ color: 0xe6a647, transparent: true, opacity: 0.86, side: THREE.DoubleSide });
-const majorRoadGlowMat = new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0.22, side: THREE.DoubleSide });
-const minorRoadMat = new THREE.LineBasicMaterial({ color: 0x3f6172, transparent: true, opacity: 0.45 });
+// ===== 4. Arterial Road Network (Urban Arterials + Subtle Inter-County Corridors) =====
+const majorRoadMat = new THREE.MeshBasicMaterial({ color: 0xe6a647, transparent: true, opacity: 0.64, side: THREE.DoubleSide });
+const highwayRoadMat = new THREE.MeshBasicMaterial({ color: 0xc8a974, transparent: true, opacity: 0.36, side: THREE.DoubleSide });
+const minorRoadMat = new THREE.LineBasicMaterial({ color: 0x3f6172, transparent: true, opacity: 0.28 });
 
-roadsGroup.add(new THREE.Mesh(buildRibbonGeometry(GEO.roadsMajor, 0.036, 0.030), majorRoadMat));
-roadsGroup.add(new THREE.Mesh(buildRibbonGeometry(GEO.roadsMajor, 0.078, 0.027), majorRoadGlowMat));
+roadsGroup.add(new THREE.Mesh(buildRibbonGeometry(GEO.roadsMajor, 0.028, 0.026), majorRoadMat));
+if (GEO.roadsHighway && GEO.roadsHighway.length) {
+  roadsGroup.add(new THREE.Mesh(buildRibbonGeometry(GEO.roadsHighway, 0.020, 0.022), highwayRoadMat));
+}
 GEO.roadsMinor.forEach(line => {
-  const pts = line.map(pt => new THREE.Vector3(pt[0], 0.022, -pt[1]));
+  const pts = line.map(pt => new THREE.Vector3(pt[0], 0.020, -pt[1]));
   roadsGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), minorRoadMat));
 });
 
-// ===== 5. Official 10-District Administrative Boundaries =====
-const districtLineMat = new THREE.LineBasicMaterial({ color: 0x4c8ca3, transparent: true, opacity: 0.56 });
-GEO.districts.forEach(d => {
-  d.rings.forEach(ring => {
-    const pts = ring.map(pt => new THREE.Vector3(pt[0], 0.032, -pt[1]));
-    districtsGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), districtLineMat));
-  });
+// ===== 5. Official 10-District Administrative Boundaries (Deduplicated Single-Stroke Arcs) =====
+const districtLineMat = new THREE.LineBasicMaterial({ color: 0x4c8ca3, transparent: true, opacity: 0.42 });
+const distArcs = (GEO.districtArcs && GEO.districtArcs.length) ? GEO.districtArcs : GEO.districts.flatMap(d => d.rings);
+distArcs.forEach(arc => {
+  const pts = arc.map(pt => new THREE.Vector3(pt[0], 0.030, -pt[1]));
+  districtsGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), districtLineMat));
 });
 
 // ===== 6. 3D Urban Buildings (Single GPU InstancedMesh + Architectural Facades) =====
@@ -938,17 +935,16 @@ function applyTheme(theme) {
   lakeFillMat.color.setHex(isInk ? 0x224c5c : 0x7eb6c8);
   lakeEdgeMat.color.setHex(isInk ? 0x5ca3ba : 0x286493);
   riverMat.color.setHex(isInk ? 0x2d6275 : 0x7ab2c4);
-  riverGlowMat.color.setHex(isInk ? 0x6ab4cc : 0x286493);
 
   // Roads: glazed antique amber (#bd7c22) echoing main map's street tone
   majorRoadMat.color.setHex(isInk ? 0xd99b43 : 0xc68b33);
-  majorRoadGlowMat.color.setHex(isInk ? 0xf5cc80 : 0xebd7b0);
-  majorRoadGlowMat.opacity = isInk ? 0.20 : 0.30;
+  highwayRoadMat.color.setHex(isInk ? 0x9c8256 : 0xc8a974);
+  highwayRoadMat.opacity = isInk ? 0.34 : 0.36;
   minorRoadMat.color.setHex(isInk ? 0x3b443f : 0xcbc5b7);
 
   // Official 10-district boundaries: warm ink-stone hairline
   districtLineMat.color.setHex(isInk ? 0x7a857c : 0x998e7c);
-  districtLineMat.opacity = isInk ? 0.55 : 0.62;
+  districtLineMat.opacity = isInk ? 0.38 : 0.42;
 
   bldSideMat.map = isInk ? inkBldTex : paperBldTex;
   bldSideMat.needsUpdate = true;

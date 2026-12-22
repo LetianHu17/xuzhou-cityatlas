@@ -335,14 +335,24 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     contourMat.opacity = isInk ? 0.36 : 0.40;
   }
 
-  // ===== 2. Ribbon Helper =====
-  function buildRibbon(polylines, widthKm, yH) {
+  // ===== 2. Smooth Curve & Terrain-Draped Ribbon Helpers =====
+  function smoothLinePts(line, segPerSpan = 4) {
+    const raw = line.map(pt => new THREE.Vector3(pt[0], 0, -pt[1]));
+    if (raw.length < 3) return raw;
+    const isClosed = raw.length >= 4 && raw[0].distanceTo(raw[raw.length - 1]) < 0.02;
+    const ctrl = isClosed ? raw.slice(0, -1) : raw;
+    const curve = new THREE.CatmullRomCurve3(ctrl, isClosed, 'centripetal', 0.45);
+    const total = Math.min(260, Math.max(ctrl.length * segPerSpan, 12));
+    return curve.getPoints(total);
+  }
+
+  function buildRibbon(polylines, widthKm, yOffset, smooth = true, drape = false) {
     const pos = [], half = widthKm * 0.5;
     for (let p = 0; p < polylines.length; p++) {
       const line = polylines[p];
       if (line.length < 2) continue;
-      const pts = line.map(pt => geoToWorld(pt[0], pt[1]));
-      const L = [], R = [];
+      const pts = smooth ? smoothLinePts(line, 4) : line.map(pt => geoToWorld(pt[0], pt[1]));
+      const L = [], R = [], Y = [];
       for (let i = 0; i < pts.length; i++) {
         const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
         let dx = b.x - a.x, dz = b.z - a.z;
@@ -350,10 +360,11 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
         dx /= len; dz /= len;
         L.push([pts[i].x - dz * half, pts[i].z + dx * half]);
         R.push([pts[i].x + dz * half, pts[i].z - dx * half]);
+        Y.push(drape ? (sampleElevMeters(pts[i].x, pts[i].z) * 0.001 * st.exag + yOffset) : yOffset);
       }
       for (let i = 0; i < pts.length - 1; i++) {
-        pos.push(L[i][0], yH, L[i][1], R[i][0], yH, R[i][1], L[i+1][0], yH, L[i+1][1],
-                 R[i][0], yH, R[i][1], R[i+1][0], yH, R[i+1][1], L[i+1][0], yH, L[i+1][1]);
+        pos.push(L[i][0], Y[i], L[i][1], R[i][0], Y[i], R[i][1], L[i+1][0], Y[i+1], L[i+1][1],
+                 R[i][0], Y[i], R[i][1], R[i+1][0], Y[i+1], R[i+1][1], L[i+1][0], Y[i+1], L[i+1][1]);
       }
     }
     const g = new THREE.BufferGeometry();
@@ -362,19 +373,36 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     return g;
   }
 
+  function buildDrapedLines(polylines, yOffset, smooth = false, segPerSpan = 3) {
+    const verts = [];
+    for (let p = 0; p < polylines.length; p++) {
+      const line = polylines[p];
+      if (line.length < 2) continue;
+      const pts = smooth ? smoothLinePts(line, segPerSpan) : line.map(pt => geoToWorld(pt[0], pt[1]));
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i + 1];
+        const ya = sampleElevMeters(a.x, a.z) * 0.001 * st.exag + yOffset;
+        const yb = sampleElevMeters(b.x, b.z) * 0.001 * st.exag + yOffset;
+        verts.push(a.x, ya, a.z, b.x, yb, b.z);
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+    return g;
+  }
+
   // ===== 3. Waterbodies (Specular Sunlit Sheen) + Lake Islands + Urban Parklands =====
   const lakeFillMat = new THREE.MeshPhongMaterial({
     color: 0x7cb5c8, specular: 0xdff2f8, shininess: 46,
     transparent: true, opacity: 0.94, side: THREE.DoubleSide
   });
-  const lakeEdgeMat = new THREE.LineBasicMaterial({ color: 0x286493, transparent: true, opacity: 0.85 });
+  const lakeEdgeMat = new THREE.LineBasicMaterial({ color: 0x286493, transparent: true, opacity: 0.72 });
   const riverMat = new THREE.MeshPhongMaterial({
     color: 0x78b1c4, specular: 0xd8eff5, shininess: 35,
-    transparent: true, opacity: 0.90, side: THREE.DoubleSide
+    transparent: true, opacity: 0.92, side: THREE.DoubleSide
   });
-  const riverGlowMat = new THREE.LineBasicMaterial({ color: 0x286493, transparent: true, opacity: 0.68 });
   const parkFillMat = new THREE.MeshLambertMaterial({ color: 0xb7d1bc, transparent: true, opacity: 0.88, side: THREE.DoubleSide });
-  const parkEdgeMat = new THREE.LineBasicMaterial({ color: 0x5c8f7b, transparent: true, opacity: 0.55 });
+  const parkEdgeMat = new THREE.LineBasicMaterial({ color: 0x5c8f7b, transparent: true, opacity: 0.50 });
 
   function addFlatPoly(poly, fillMat, edgeMat, yFill, yEdge, targetGroup) {
     if (poly.length < 4) return;
@@ -392,33 +420,41 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     }
   }
 
-  GEO.waterPolys.forEach(poly => addFlatPoly(poly, lakeFillMat, lakeEdgeMat, 0.017, 0.023, waterGroup));
-  waterGroup.add(new THREE.Mesh(buildRibbon(GEO.rivers, 0.115, 0.019), riverMat));
-  GEO.rivers.forEach(line => {
-    waterGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(line.map(pt => new THREE.Vector3(pt[0], 0.025, -pt[1]))), riverGlowMat));
-  });
+  GEO.waterPolys.forEach(poly => addFlatPoly(poly, lakeFillMat, lakeEdgeMat, 0.017, 0.022, waterGroup));
+  let riverMesh = null;
 
   // Lush green lake islands & urban parklands
   (GEO.islands || []).forEach(poly => addFlatPoly(poly, parkFillMat, parkEdgeMat, 0.025, 0.028, greenGroup));
   (GEO.parks || []).forEach(poly => addFlatPoly(poly, parkFillMat, parkEdgeMat, 0.016, 0.020, greenGroup));
 
-  // ===== 4. Roads (Amber Arterials + Subtle Road Curb Halo + Street Grid) =====
-  const majorRoadMat = new THREE.MeshBasicMaterial({ color: 0xc68b33, transparent: true, opacity: 0.86, side: THREE.DoubleSide });
-  const majorRoadGlowMat = new THREE.MeshBasicMaterial({ color: 0xe9d8b5, transparent: true, opacity: 0.36, side: THREE.DoubleSide });
-  const minorRoadMat = new THREE.LineBasicMaterial({ color: 0xcbc5b7, transparent: true, opacity: 0.50 });
-  roadsGroup.add(new THREE.Mesh(buildRibbon(GEO.roadsMajor, 0.034, 0.030), majorRoadMat));
-  roadsGroup.add(new THREE.Mesh(buildRibbon(GEO.roadsMajor, 0.072, 0.027), majorRoadGlowMat));
-  GEO.roadsMinor.forEach(line => {
-    roadsGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(line.map(pt => new THREE.Vector3(pt[0], 0.022, -pt[1]))), minorRoadMat));
-  });
+  // ===== 4 & 5. Terrain-Draped Rivers, Roads + Single-Stroke Topological District Boundaries =====
+  const majorRoadMat = new THREE.MeshBasicMaterial({ color: 0xc68b33, transparent: true, opacity: 0.62, side: THREE.DoubleSide, depthWrite: false });
+  const highwayRoadMat = new THREE.MeshBasicMaterial({ color: 0xc8a974, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false });
+  const minorRoadMat = new THREE.LineBasicMaterial({ color: 0xcbc5b7, transparent: true, opacity: 0.24 });
+  const districtLineMat = new THREE.LineBasicMaterial({ color: 0x998e7c, transparent: true, opacity: 0.0 });
+  let highwayMesh = null, minorRoadLines = null;
 
-  // ===== 5. Official 10-District Boundaries =====
-  const districtLineMat = new THREE.LineBasicMaterial({ color: 0x998e7c, transparent: true, opacity: 0.62 });
-  GEO.districts.forEach(d => {
-    d.rings.forEach(ring => {
-      districtsGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ring.map(pt => new THREE.Vector3(pt[0], 0.032, -pt[1]))), districtLineMat));
-    });
-  });
+  function rebuildRoadsAndDistricts() {
+    if (riverMesh) { waterGroup.remove(riverMesh); riverMesh.geometry.dispose(); }
+    riverMesh = new THREE.Mesh(buildRibbon(GEO.rivers, 0.11, 0.019, true, true), riverMat);
+    waterGroup.add(riverMesh);
+
+    clearGroup(roadsGroup);
+    clearGroup(districtsGroup);
+    roadsGroup.add(new THREE.Mesh(buildRibbon(GEO.roadsMajor, 0.026, 0.024, true, true), majorRoadMat));
+    if (GEO.roadsHighway && GEO.roadsHighway.length) {
+      highwayMesh = new THREE.Mesh(buildRibbon(GEO.roadsHighway, 0.022, 0.021, true, true), highwayRoadMat);
+      roadsGroup.add(highwayMesh);
+    }
+    minorRoadLines = new THREE.LineSegments(buildDrapedLines(GEO.roadsMinor, 0.018, false), minorRoadMat);
+    roadsGroup.add(minorRoadLines);
+
+    const arcs = (GEO.districtArcs && GEO.districtArcs.length)
+      ? GEO.districtArcs
+      : GEO.districts.flatMap(d => d.rings);
+    districtsGroup.add(new THREE.LineSegments(buildDrapedLines(arcs, 0.028, false), districtLineMat));
+  }
+  rebuildRoadsAndDistricts();
 
   // ===== 6. High-Craft Multi-Typology Architectural Buildings (4 InstancedMesh Layers!) =====
   function makeFacadeTex(isInk, kind) {
@@ -1015,11 +1051,10 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     lakeFillMat.specular.setHex(st.night ? 0x5c8fa0 : 0xdff2f8);
     lakeEdgeMat.color.setHex(st.night ? 0x5ca3ba : 0x286493);
     riverMat.color.setHex(st.night ? 0x2d6275 : 0x78b1c4);
-    riverGlowMat.color.setHex(st.night ? 0x6ab4cc : 0x286493);
     parkFillMat.color.setHex(st.night ? 0x234237 : 0xb7d1bc);
     parkEdgeMat.color.setHex(st.night ? 0x457564 : 0x5c8f7b);
     majorRoadMat.color.setHex(st.night ? 0xd99b43 : 0xc68b33);
-    majorRoadGlowMat.color.setHex(st.night ? 0xf5cc80 : 0xe9d8b5);
+    highwayRoadMat.color.setHex(st.night ? 0x9c8256 : 0xc8a974);
     minorRoadMat.color.setHex(st.night ? 0x3b443f : 0xcbc5b7);
     districtLineMat.color.setHex(st.night ? 0x7a857c : 0x998e7c);
 
@@ -1544,6 +1579,7 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
         st.exag = steps[(steps.indexOf(st.exag) + 1) % steps.length];
         actBtn.textContent = `山势${st.exag}×`;
         terrainGroup.scale.y = st.exag;
+        rebuildRoadsAndDistricts();
         populateBuildingsAndTrees(st.night);
         rebuildLandmarks();
         if (st.mode === 'hex') rebuildHex();
@@ -1635,6 +1671,22 @@ window.createXuzhou3DStage = function createXuzhou3DStage(container, options = {
     for (let i = 0; i < routePulses.length; i++) {
       routePulses[i].curve.getPoint((sec * routePulses[i].speed + routePulses[i].offset) % 1, routePulses[i].mesh.position);
     }
+
+    // Zoom-responsive visual decluttering:
+    // - District borders fade in smoothly only at wider urban/county zoom (clean close-up lakes & hills!)
+    // - Inter-county highways whisper up close and emerge cleanly at regional scale
+    // - Downtown minor street grid fades out cleanly at wide county scale
+    const dFade = Math.max(0, Math.min(1, (camCur.dist - 16) / 18));
+    districtLineMat.opacity = dFade * (st.night ? 0.42 : 0.46);
+    districtsGroup.visible = dFade > 0.01;
+
+    const hwFade = Math.max(0, Math.min(1, (camCur.dist - 12) / 18));
+    highwayRoadMat.opacity = hwFade * (st.night ? 0.46 : 0.44);
+    if (highwayMesh) highwayMesh.visible = hwFade > 0.01;
+
+    const minFade = Math.max(0, Math.min(1, (30 - camCur.dist) / 14));
+    minorRoadMat.opacity = minFade * (st.night ? 0.22 : 0.24);
+    if (minorRoadLines) minorRoadLines.visible = minFade > 0.01;
 
     if (compassSvg) compassSvg.style.transform = `rotate(${(camCur.yaw * 180 / Math.PI).toFixed(1)}deg)`;
     renderer.render(scene, camera);
